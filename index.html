@@ -1,0 +1,595 @@
+<meta charset="utf-8">
+<title>Harrison Japanese Festival</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Harrison Japanese Festival: a free, student-run Japanese summer festival at Ma Riis Park in Harrison, NY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<!-- Japanese glyphs only (祭 いちしぶ), subset so it stays tiny -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&text=%E7%A5%AD%E3%81%84%E3%81%A1%E3%81%97%E3%81%B6&display=swap">
+<style>
+/* Layout: white page with light-gray header/footer bands; content in one centered column, cards only where items repeat. */
+:root {
+  --bg: #fafaf9;        /* near-white page */
+  --surface: #ffffff;
+  --band: #f2f2f0;      /* light neutral header/footer */
+  --ink: #1c1c1e;
+  --muted: #5c5c62;
+  --line: #e3e3e0;
+  --accent: #2c3e63;    /* deep indigo: buttons, links */
+  --accent-ink: #ffffff;
+  --display: "Cormorant", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --body: "Montserrat", "Hiragino Sans", "Segoe UI", system-ui, sans-serif;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+/* Light only, by choice: no dark theme. */
+:root { color-scheme: light }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.7 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(2.1rem, 5vw, 3.4rem) }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem) }
+h3 { font-size: 1.35rem }
+p { margin: 0; max-width: 65ch; text-wrap: pretty }
+a { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r) }
+.stack { display: grid; gap: 1rem }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted) }
+.lead { font-size: 1.12rem; color: var(--muted) }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.3rem; border-radius: 999px; font: 700 .95rem var(--body);
+  text-decoration: none; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer }
+.btn.ghost { background: transparent; color: var(--accent) }
+.btn:hover { filter: brightness(1.08) }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center }
+
+/* Header */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--band); border-bottom: 1px solid var(--line) }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem }
+.brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--ink) }
+.logo-mark { width: 3rem; height: 3rem; border-radius: 50%; flex: none }
+.brand b { font: 700 1.15rem/1.2 var(--display) }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .2rem; align-items: center }
+nav a { display: block; padding: .45rem .7rem; color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; border-radius: 6px }
+nav a:hover, nav a[aria-current="page"] { color: var(--accent) }
+nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0 }
+.has-sub { position: relative }
+.sub { position: absolute; top: 100%; left: 0; min-width: 11rem; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: .4rem; display: none !important; flex-direction: column; align-items: stretch; box-shadow: 0 8px 24px rgb(0 0 0 / .08) }
+.has-sub:hover .sub, .has-sub:focus-within .sub { display: flex !important }
+.menu-btn { display: none; background: none; border: 1.5px solid var(--line); border-radius: 8px; padding: .4rem .7rem; font: 500 .9rem var(--body); color: var(--ink) }
+@media (max-width: 860px) {
+  .menu-btn { display: block; margin-left: auto; min-height: 44px }
+  .brand b { font-size: 1rem }
+  nav { display: none; width: 100% }
+  nav.open { display: block }
+  .bar { flex-wrap: wrap }
+  nav ul { flex-direction: column; align-items: stretch; padding-bottom: .6rem }
+  .sub { position: static; display: flex !important; border: 0; box-shadow: none; background: none; padding: 0 0 0 1rem }
+}
+
+/* Sections */
+main { min-height: 60vh }
+.page section { padding-block: clamp(2.5rem, 6vw, 4.5rem) }
+.page section + section { border-top: 1px solid var(--line) }
+.page-head { padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem !important }
+.band { background: var(--surface) }
+
+/* Photo placeholders: drop a file at the src path and it fills the box */
+.ph { position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 4 / 3; max-width: 100%;
+  background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 14px), var(--surface);
+  border: 1px solid var(--line); display: grid; place-items: center; text-align: center }
+.ph span { font-size: .8rem; color: var(--muted); padding: .5rem; max-width: 80% }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.ph.tall { aspect-ratio: 4 / 5 } .ph.wide { aspect-ratio: 16 / 9 } .ph.sq { aspect-ratio: 1 }
+
+/* Home: one font, one size; color alone sets "Japanese" apart */
+.title { font: 700 clamp(2.8rem, 6.5vw, 4.8rem)/1 var(--display); letter-spacing: -0.02em; color: var(--ink) }
+.title em { font-style: normal; color: var(--accent) }
+.t-year { color: var(--muted) }
+/* Home */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center }
+.when { font-size: .92rem; color: var(--muted) }
+.when strong { color: var(--ink); font-weight: 600 }
+.crumb { font-size: .9rem; color: var(--muted) }
+.crumb a { color: var(--muted) }
+.hero-photos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem }
+.stats div { display: grid; gap: .2rem }
+.stats b { font: 700 clamp(1.8rem, 4vw, 2.6rem)/1 var(--display); color: var(--accent); font-variant-numeric: lining-nums proportional-nums; letter-spacing: -0.01em }
+.stats span { color: var(--muted); font-size: .92rem }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem }
+.jp { font-family: var(--display); color: var(--accent) }
+
+/* Gallery, video, Instagram */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem }
+.gallery .ph { aspect-ratio: 1; border-radius: 8px }
+.gallery .ph:first-child { grid-column: span 2; grid-row: span 2 }
+.video { position: relative; display: block; border-radius: 10px }
+.play { position: absolute; inset: 0; margin: auto; width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 20px rgb(0 0 0 / .18); transition: transform .2s ease }
+.video:hover .play { transform: scale(1.06) }
+.ig { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem }
+.ig a { position: relative; display: block; color: inherit }
+.ig .ph { aspect-ratio: 1; border-radius: 6px }
+.ig .reel { position: absolute; top: .4rem; right: .4rem; font-size: .7rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line) }
+@media (max-width: 760px) {
+  .gallery { grid-template-columns: repeat(2, 1fr) }
+  .ig { grid-template-columns: repeat(3, 1fr) }
+}
+
+/* Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.25rem }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0 }
+.card .ph { border-radius: 0; border: 0; border-bottom: 1px solid var(--line) }
+.card .body { padding: 1.1rem 1.2rem 1.3rem; display: grid; gap: .45rem; align-content: start }
+.card p { color: var(--muted); font-size: .95rem }
+.tag { justify-self: start; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .55rem;
+  border-radius: 999px; border: 1px solid var(--accent); color: var(--accent) }
+.tag.solid { background: var(--accent); color: var(--accent-ink) }
+.link-card { text-decoration: none; color: inherit }
+.link-card:hover h3 { color: var(--accent) }
+
+/* Team */
+.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1.5rem 1.25rem }
+.person { display: grid; gap: .55rem; align-content: start }
+.person .role { color: var(--accent); font-weight: 700; font-size: .9rem }
+.person p { color: var(--muted); font-size: .92rem }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem }
+summary { cursor: pointer; font-weight: 700 }
+
+/* Sponsors */
+.tiers { display: grid; gap: .75rem }
+.tier small { display: block; font: 500 .85rem var(--body); color: var(--muted) }
+.tier { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: center; padding: 1rem 1.2rem; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px }
+.tier h3 { font-size: 1.05rem }
+.logos { display: flex; flex-wrap: wrap; gap: .75rem }
+.logo { min-width: 0; padding: .9rem 1.4rem; border: 1px solid var(--line); border-radius: 8px; font: 700 1rem var(--display); color: var(--ink); text-decoration: none }
+.logo.open { border-style: dashed; color: var(--muted); font: 500 .9rem var(--body) }
+.callout { background: var(--band); border-radius: 14px; padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1rem }
+table { width: 100%; border-collapse: collapse; background: var(--surface); font-variant-numeric: tabular-nums }
+th, td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px }
+
+/* Report */
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--muted) }
+.facts b { color: var(--ink) }
+.report { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.25rem }
+.report ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem }
+.leaders { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .6rem; margin-top: .3rem }
+
+/* Contact */
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: clamp(1.1rem, 3vw, 1.8rem) }
+select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .8rem; width: 100% }
+label { display: grid; gap: .3rem; font-weight: 500; font-size: .9rem; min-width: 0 }
+input, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .8rem; width: 100% }
+textarea { min-height: 8rem; resize: vertical }
+.full { grid-column: 1 / -1 }
+.note { font-size: .9rem; color: var(--muted) }
+.copy { min-height: 2.75rem; font: 500 .85rem var(--body); background: none; border: 1px solid var(--line); border-radius: 6px; padding: .25rem .6rem; color: var(--ink); cursor: pointer }
+
+footer { background: var(--band); border-top: 1px solid var(--line); margin-top: 2rem }
+footer .wrap { padding-block: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content: space-between; font-size: .92rem; color: var(--muted) }
+footer b { color: var(--ink); font-family: var(--display) }
+
+@media (max-width: 760px) {
+  .hero, .split { grid-template-columns: 1fr }
+  .stats { grid-template-columns: repeat(2, 1fr) }
+  .trio { grid-template-columns: 1fr 1fr } .trio .ph:last-child { grid-column: 1 / -1; aspect-ratio: 16/9 }
+  .tier { grid-template-columns: 1fr }
+  form { grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: no-preference) { .page:not([hidden]) { animation: in .35s ease } @keyframes in { from { opacity: .4 } } }
+</style>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img class="logo-mark" src="images/logo.png" alt="" width="48" height="48"><b>Harrison Japanese Festival</b></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li class="has-sub"><a href="#festival">Our Festival</a>
+          <ul class="sub">
+            <li><a href="#game">Game</a></li>
+            <li><a href="#food">Food</a></li>
+            <li><a href="#culture">Culture</a></li>
+          </ul>
+        </li>
+        <li><a href="#sponsors">Sponsors</a></li>
+        <li><a href="#report">Event Report</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="page" data-page="home">
+  <section><div class="wrap hero">
+    <div class="stack" style="gap:1.4rem">
+      <h1 class="title">Harrison <em>Japanese</em> Festival<span class="t-year" id="hero-year"></span></h1>
+      <p class="lead">A day of Japanese games, food, music and culture, planned and run by the students of Ichishibu for the whole Harrison community.</p>
+      <div class="row">
+        <a class="btn" href="#sponsors">Become a Sponsor</a>
+        <a class="btn ghost" href="#contact">Contact Us</a>
+      </div>
+      <p class="when" id="hero-when"></p>
+    </div>
+    <div class="hero-photos">
+      <div class="ph sq"><img src="images/hero-1.jpg" alt="Crowds walking between festival booths at Ma Riis Park" onerror="this.remove()"><span>images/hero-1.jpg</span></div>
+      <div class="ph sq"><img src="images/hero-2.jpg" alt="Performers on the festival stage" onerror="this.remove()"><span>images/hero-2.jpg</span></div>
+      <div class="ph sq"><img src="images/hero-3.jpg" alt="Children playing a festival game" onerror="this.remove()"><span>images/hero-3.jpg</span></div>
+      <div class="ph sq"><img src="images/hero-4.jpg" alt="Japanese food being served at a booth" onerror="this.remove()"><span>images/hero-4.jpg</span></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap stack" style="gap:1.75rem">
+    <span class="eyebrow">The 2025 festival in numbers</span>
+    <div class="stats">
+      <div><b>~2,000</b><span>visitors in one day</span></div>
+      <div><b>21</b><span>game, food and culture booths</span></div>
+      <div><b>11</b><span>performing groups on stage</span></div>
+      <div><b>40+</b><span>student organizers</span></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap split">
+    <div class="stack">
+      <h2>Ichishibu <span class="jp" lang="ja">いちしぶ</span></h2>
+      <p class="lead">The Japanese Students Organization in Harrison, NY.</p>
+      <p>More than 40 Harrison High School students plan every part of the festival, from game booths and food to the stage program and sponsorships.</p>
+      <div class="row"><a class="btn ghost" href="#about">Meet the members</a></div>
+    </div>
+    <div class="ph wide"><img loading="lazy" src="images/ichishibu-group.jpg" alt="Ichishibu student members at the festival" onerror="this.remove()"><span>Group photo · images/ichishibu-group.jpg</span></div>
+  </div></section>
+
+  <section><div class="wrap stack" style="gap:1.5rem">
+    <div class="row" style="justify-content:space-between">
+      <h2>Photo gallery</h2>
+      <a href="#report">Read the 2025 event report</a>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <div class="stack">
+      <h2>Watch the festival</h2>
+      <p>See the games, food and stage performances from Ma Riis Park on our YouTube channel.</p>
+      <div class="row"><a class="btn ghost" href="https://www.youtube.com/@HarrisonJapaneseFestival" target="_blank" rel="noopener">YouTube @HarrisonJapaneseFestival</a></div>
+    </div>
+    <!-- On the live site, swap this link for the video itself:
+         <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Harrison Japanese Festival video" allowfullscreen></iframe> -->
+    <a class="video" href="https://www.youtube.com/@HarrisonJapaneseFestival" target="_blank" rel="noopener" aria-label="Watch the festival video on YouTube">
+      <div class="ph wide"><img loading="lazy" src="images/youtube-cover.jpg" alt="Title screen of the Harrison Japanese Festival video" onerror="this.remove()"><span>Video title screen · images/youtube-cover.jpg</span></div>
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+    </a>
+  </div></section>
+
+  <section><div class="wrap stack" style="gap:1.5rem">
+    <div class="row" style="justify-content:space-between">
+      <h2>On Instagram</h2>
+      <a class="btn ghost" href="https://www.instagram.com/harrison_japanese_festival/" target="_blank" rel="noopener">Follow @harrison_japanese_festival</a>
+    </div>
+    <!-- shortcut: static tiles linking to the profile; for a live feed on the real site use Instagram's post embeds or a feed widget -->
+    <div class="ig" id="ig"></div>
+  </div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" data-page="about" hidden>
+  <section class="page-head"><div class="wrap split" style="align-items:start">
+    <div class="stack">
+      <span class="crumb"><a href="#home">Home</a> / About Us</span>
+      <h1>Ichishibu <span class="jp" lang="ja">いちしぶ</span></h1>
+    </div>
+    <div class="stack">
+      <p class="lead">Ichishibu is a group of more than 40 Harrison High School students. It was founded in March 2023 to help Japanese students keep up with schoolwork in a new language, and it meets every Friday.</p>
+      <p>Many Japanese families live in Harrison. By hosting the festival, the group shares Japanese culture with neighbors and gives the whole town a reason to come together.</p>
+    </div>
+  </div></section>
+  <section><div class="wrap stack" style="gap:2rem">
+    <h2>2026 Leadership</h2>
+    <div class="team" id="team"></div>
+    <div class="stack">
+      <details><summary>Former members (2025)</summary><p class="note">Member list to be added.</p></details>
+      <details><summary>Former members (2024)</summary><p class="note">Member list to be added.</p></details>
+    </div>
+  </div></section>
+</div>
+
+<!-- FESTIVAL OVERVIEW -->
+<div class="page" data-page="festival" hidden>
+  <section class="page-head"><div class="wrap stack">
+    <span class="crumb"><a href="#home">Home</a> / Our Festival</span>
+    <h1>One day of games, food and culture</h1>
+    <p class="lead">Every booth is planned, built and staffed by student volunteers, with help from local partners and sponsors.</p>
+  </div></section>
+  <section><div class="wrap grid">
+    <a class="card link-card" href="#game"><div class="ph"><img loading="lazy" src="images/festival-game.jpg" alt="Child tossing rings at the ring toss booth" onerror="this.remove()"><span>images/festival-game.jpg</span></div>
+      <div class="body"><h3>Game</h3><p>Seven handmade booths, from super ball scooping to whack-a-mole. Win points, trade them for prizes.</p></div></a>
+    <a class="card link-card" href="#food"><div class="ph"><img loading="lazy" src="images/festival-food.jpg" alt="Takoyaki cooking on a griddle" onerror="this.remove()"><span>images/festival-food.jpg</span></div>
+      <div class="body"><h3>Food</h3><p>Takoyaki, yakisoba, okonomiyaki and matcha, made by Japanese food professionals.</p></div></a>
+    <a class="card link-card" href="#culture"><div class="ph"><img loading="lazy" src="images/festival-culture.jpg" alt="Visitor writing kanji with a calligraphy brush" onerror="this.remove()"><span>images/festival-culture.jpg</span></div>
+      <div class="body"><h3>Culture</h3><p>Calligraphy, shibori tie-dye, traditional toys, katana lessons and kamishibai storytelling.</p></div></a>
+  </div></section>
+</div>
+
+<!-- GAME -->
+<div class="page" data-page="game" hidden>
+  <section class="page-head"><div class="wrap stack">
+    <span class="crumb"><a href="#festival">Our Festival</a> / Game</span>
+    <h1>Game booths</h1>
+    <p class="lead">Buy tickets, play, and trade your points for prizes. Most games can be adjusted for younger players.</p>
+  </div></section>
+  <section><div class="wrap grid" id="games"></div></section>
+</div>
+
+<!-- FOOD -->
+<div class="page" data-page="food" hidden>
+  <section class="page-head"><div class="wrap split">
+    <div class="stack">
+      <span class="crumb"><a href="#festival">Our Festival</a> / Food</span>
+      <h1>Taste the culture of Japan</h1>
+      <p class="lead">Traditional dishes like takoyaki, yakisoba and matcha, made by Japanese food professionals. For a moment, it feels like you've stepped into a summer festival in Japan.</p>
+    </div>
+    <div class="ph"><img loading="lazy" src="images/food-hero.jpg" alt="Plates of yakisoba and takoyaki at a food booth" onerror="this.remove()"><span>images/food-hero.jpg</span></div>
+  </div></section>
+  <section><div class="wrap trio">
+    <div class="ph"><img loading="lazy" src="images/food-1.jpg" alt="Takoyaki being turned on the grill" onerror="this.remove()"><span>images/food-1.jpg</span></div>
+    <div class="ph"><img loading="lazy" src="images/food-2.jpg" alt="Yakisoba cooking on a flat-top grill" onerror="this.remove()"><span>images/food-2.jpg</span></div>
+    <div class="ph"><img loading="lazy" src="images/food-3.jpg" alt="Cups of iced matcha" onerror="this.remove()"><span>images/food-3.jpg</span></div>
+  </div></section>
+</div>
+
+<!-- CULTURE -->
+<div class="page" data-page="culture" hidden>
+  <section class="page-head"><div class="wrap stack">
+    <span class="crumb"><a href="#festival">Our Festival</a> / Culture</span>
+    <h1>Culture booths</h1>
+    <p class="lead">Try a traditional craft, learn a little Japanese, or take home your fortune.</p>
+  </div></section>
+  <section><div class="wrap grid" id="culture-list"></div></section>
+</div>
+
+<!-- SPONSORS -->
+<div class="page" data-page="sponsors" hidden>
+  <section class="page-head"><div class="wrap stack">
+    <span class="crumb"><a href="#home">Home</a> / Sponsors</span>
+    <h1>Sponsors</h1>
+    <p class="lead">Thank you to the businesses and organizations that make a free festival possible.</p>
+  </div></section>
+  <section><div class="wrap stack" style="gap:2rem">
+    <h2>2026 sponsors</h2>
+    <div class="tiers">
+      <!-- TODO: wrap each logo in <a href="sponsor site"> and swap the name for <img loading="lazy" src="images/sponsors/…" alt="…"> -->
+      <div class="tier"><h3>Diamond<small>$1,000+</small></h3><div class="logos"><span class="logo">Sakura Gakuen</span></div></div>
+      <div class="tier"><h3>Platinum<small>$600–$999</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Platinum sponsor</a></div></div>
+      <div class="tier"><h3>Gold<small>$300–$599</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Gold sponsor</a></div></div>
+      <div class="tier"><h3>Silver<small>$150–$299</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Silver sponsor</a></div></div>
+      <div class="tier"><h3>Bronze<small>Under $150</small></h3><div class="logos"><span class="logo">Kyoshin USA, Inc.</span></div></div>
+    </div>
+    <details><summary>2024 and 2025 sponsors</summary><p class="note">Sponsor list to be added.</p></details>
+    <div class="callout">
+      <h2>We are looking for sponsors</h2>
+      <p>The Harrison Japanese Festival is a non-profit event. Proceeds after operating costs are donated to the Town/Village of Harrison and to communities in Japan affected by earthquakes.</p>
+      <p>In 2025 the festival welcomed about 2,000 visitors. Sponsors are featured on this site, at the sponsor booth, and on the festival stage.</p>
+      <div class="row"><a class="btn" href="#contact">Start now</a><span class="note">Tiers from under $150 to $1,000+</span></div>
+    </div>
+    <h2>Sponsorship tiers</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Tier</th><th>Amount</th><th>Benefits</th></tr></thead>
+      <tbody>
+        <tr><td><b>Diamond</b></td><td>$1,000+</td><td>Logo and link on this site · pamphlets and posters at the sponsor booth · promotion on stage · other requests considered</td></tr>
+        <tr><td><b>Platinum</b></td><td>$600–$999</td><td>Logo and link on this site · pamphlets and posters at the sponsor booth</td></tr>
+        <tr><td><b>Gold</b></td><td>$300–$599</td><td>Logo and link on this site</td></tr>
+        <tr><td><b>Silver</b></td><td>$150–$299</td><td>Company name on this site</td></tr>
+        <tr><td><b>Bronze</b></td><td>Under $150</td><td>Thank-you listing on the Sponsors page</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">
+      <h2>How to give</h2>
+      <p>Make checks payable to <b>"Town/Village of Harrison"</b> and mail them with your name, phone number and email to:</p>
+      <p><b id="addr">270 Harrison Ave, Harrison, NY 10528</b> <button class="copy" data-copy="addr">Copy</button></p>
+    </div>
+  </div></section>
+</div>
+
+<!-- EVENT REPORT -->
+<div class="page" data-page="report" hidden>
+  <section class="page-head"><div class="wrap stack">
+    <span class="crumb"><a href="#home">Home</a> / Event Report</span>
+    <h1>The 2025 festival</h1>
+    <div class="facts"><span><b>Sunday, June 8, 2025</b></span><span>Ma Riis Park, in front of Harrison Town Hall</span><span><b>~2,000</b> visitors</span></div>
+    <div class="ph wide" style="margin-top:1rem"><img loading="lazy" src="images/report-2025.jpg" alt="Wide view of the 2025 festival crowd in Ma Riis Park" onerror="this.remove()"><span>images/report-2025.jpg</span></div>
+  </div></section>
+  <section><div class="wrap report">
+    <div class="card"><div class="body"><span class="tag">Event &amp; Stage</span><h3>11 groups, 7 events</h3>
+      <ul><li>Karate, kendo, bon dance and music performances</li><li>Rock-paper-scissors, quizzes, ball toss and a Bingo Task Rally raffle</li><li>Prizes from Hajime Japanese Restaurant, ON-TIME LIMOUSINE and Rye Racquet Club</li></ul>
+      <p class="leaders">Leaders: Mei Maehara, Hina Kamada</p></div></div>
+    <div class="card"><div class="body"><span class="tag">Game</span><h3>8 booths, ~$4,500 in tickets</h3>
+      <ul><li>All games rebuilt from wood so they last for future festivals</li></ul>
+      <p class="leaders">Leaders: Kanta Oka, Kosuke Minami</p></div></div>
+    <div class="card"><div class="body"><span class="tag">Food</span><h3>7 booths</h3>
+      <ul><li>Oishimbo: okonomiyaki, yakisoba, drinks</li><li>Sakura Gakuen: cotton candy</li><li>Karls Balls: takoyaki</li><li>Harrison Fire Department: popcorn</li><li>Tomiz: pastries</li></ul>
+      <p class="leaders">Leader: Iroha Kawata</p></div></div>
+    <div class="card"><div class="body"><span class="tag">Culture</span><h3>6 booths</h3>
+      <ul><li>Calligraphy, origami, toys, photo booth, shibori and sword (Manami Palmini)</li><li>Calligraphy and shibori were the most popular</li></ul>
+      <p class="leaders">Leaders: Sei Shinozaki, Miho Masumura</p></div></div>
+    <div class="card"><div class="body"><span class="tag">Sponsor</span><h3>Sponsors on display</h3>
+      <ul><li>Sponsor pamphlets and posters at the sponsor booth</li><li>Fans printed with sponsor logos handed out to visitors</li></ul>
+      <p class="leaders">Leaders: Kent Koyama, Aoi</p></div></div>
+    <div class="card"><div class="body"><span class="tag solid">Special exhibit</span><h3>Earthquake exhibit</h3>
+      <ul><li>Panels on the Noto, Great East Japan, Great Kanto and Hanshin-Awaji earthquakes</li><li>About $40 donated by visitors</li></ul></div></div>
+  </div></section>
+</div>
+
+<!-- CONTACT / SPONSORSHIP -->
+<div class="page" data-page="contact" hidden>
+  <section class="page-head"><div class="wrap stack">
+    <span class="crumb"><a href="#home">Home</a> / Contact Us</span>
+    <h1>Get in touch</h1>
+    <p class="lead">Questions about sponsoring, volunteering or performing? Send us a message and we'll reply by email.</p>
+  </div></section>
+  <section><div class="wrap split" style="align-items:start">
+    <div class="stack">
+      <h2>Send a message</h2>
+      <p>Interested in sponsoring? Choose a tier in the form, or see the <a href="#sponsors">tiers and benefits</a>.</p>
+      <p><b id="email">harrisonjapanesefestival@gmail.com</b> <button class="copy" data-copy="email">Copy</button></p>
+      <p class="note">270 Harrison Ave, Harrison, NY 10528</p>
+    </div>
+    <form id="contact-form">
+      <label for="f-name">Name<input id="f-name" name="name" required autocomplete="name"></label>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+      <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label for="f-address">Address<input id="f-address" name="address" type="text" autocomplete="street-address"></label>
+      <label class="full" for="f-tier">Sponsorship tier (optional)<select id="f-tier" name="tier">
+        <option value="">Not sponsoring / not sure yet</option><option>Diamond ($1,000+)</option><option>Platinum ($600–$999)</option>
+        <option>Gold ($300–$599)</option><option>Silver ($150–$299)</option><option>Bronze (under $150)</option></select></label>
+      <label class="full" for="f-subject">Subject<input id="f-subject" name="subject" required></label>
+      <label class="full" for="f-message">Message<textarea id="f-message" name="message" required></textarea></label>
+      <div class="full row"><button class="btn" type="submit">Submit</button><span class="note" id="form-status" role="status"></span></div>
+    </form>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div><b>Harrison Japanese Festival</b><br>270 Harrison Ave, Harrison, NY 10528</div>
+  <div><a href="mailto:harrisonjapanesefestival@gmail.com">harrisonjapanesefestival@gmail.com</a><br><a href="https://www.instagram.com/harrison_japanese_festival/" target="_blank" rel="noopener">Instagram</a></div>
+  <div>© <span id="year"></span> Harrison Japanese Festival</div>
+</div></footer>
+
+<script>
+// ===== Edit this block each year =====
+const FESTIVAL = {
+  date: '2026-06-07',            // YYYY-MM-DD; once it passes, the homepage shows "Next festival: date TBA"
+  dateLabel: 'Sunday, June 7, 2026',
+  time: '11:00 A.M. – 5:00 P.M.',
+  rainDate: 'June 13, 2026',
+  location: 'Ma Riis Park, Harrison, NY',
+};
+
+const TEAM = [
+  ['Arata Yamazaki', 'President', 'Senior', 'Event team leader in year one and Vice President in year two. Plays varsity and club soccer.'],
+  ['Sei Shinozaki', 'Vice President', 'Senior', 'Leads the Culture and Sponsor teams. Plays varsity tennis.'],
+  ['Kanta Oka', 'Vice President', 'Junior', 'Leads the Game, PR, Event and Stage teams. Swims varsity and club.'],
+  ['Kaya Ito', 'Former President', 'College first-year', 'Now at Earlham College, playing NCAA Division III soccer.'],
+  ['Mei Maehara', 'Stage & Event Leader', 'Senior', 'Plans the stage performances and hosts on festival day. Former HHS drum major.'],
+  ['Iroha Kawata', 'Food Leader', 'Junior', 'Plays first violin in the strings orchestra.'],
+  ['Miho Masumura', 'Culture Booth Leader', 'Senior', 'Plays in the orchestra and studies piano.'],
+  ['Kosuke Minami', 'Game Booth Leader', 'Senior', 'Runs the game booths and their handmade wooden games.'],
+  ['Haruki Matsunaga', 'Public Relations Leader', 'Sophomore', 'Plays varsity soccer.'],
+  ['Kent Koyama', 'Sponsor Leader', 'Junior', 'Three years with the festival.'],
+  ['Narumi Hoshi', 'Designer', 'Junior', 'Overall designer, working with each team’s designers.'],
+];
+
+const GAMES = [
+  ['Ring Toss', 'Toss 3 rings. Each ring that lands is 1 point, and points trade for prizes. Throwing distance changes by age.'],
+  ['Demon Bean Bag Toss', 'Throw bean bags at the demon. Harder zones score more points.', 'Sponsored by Sakura Gakuen'],
+  ['Super Ball Scooping', 'Scoop floating balls with a poi, a paper-mesh scoop, before it tears.'],
+  ['Korint Game', 'Roll 3 marbles across a peg board into zones worth 10 to 100 points. Easy and challenging boards.'],
+  ['Bean Transfer Game', 'Move as many of the 25 beans as you can with chopsticks in 45 seconds. 1 point each.'],
+  ['Whack-a-Mole', '30 seconds, 1 point per hit. Speed adjusts for each player.'],
+  ['Yo-Yo Fishing', 'Catch a water balloon with a koyori, a twisted-paper hook.', 'Sponsored by JETAANY', true],
+];
+
+const CULTURE = [
+  ['Photo & Omikuji', 'Take a photo at the torii gate and draw a paper fortune.'],
+  ['Calligraphy', 'Write kanji with a brush and ink. Beginners welcome.'],
+  ['Japanese Tie-Dye (Shibori)', 'Dye your own handkerchief, or buy a festival T-shirt.'],
+  ['Japanese Toys', 'Try kendama, koma, daruma-otoshi and hagoita, and get on the kendama high-score board.', null, true],
+  ['Katana', 'Learn basic sword movements from an experienced instructor.'],
+  ['Kamishibai', 'Illustrated folktales told in Japanese and English by Rye Neck students.'],
+];
+const GALLERY = [
+  ['Crowd at Ma Riis Park on festival day', 1], ['Kids at the super ball scooping booth', 2], ['Bon dance on the main stage', 3],
+  ['Takoyaki on the grill', 4], ['Calligraphy booth', 5], ['Shibori tie-dye handkerchiefs', 6], ['Ichishibu volunteers', 7],
+  ['Ring toss prizes', 8], ['Earthquake exhibit panels', 9],
+];
+// [caption, isReel]. Replace the images in images/instagram/ with your latest posts.
+const INSTAGRAM = [['Festival recap reel', true], ['Booth preview', false], ['Stage lineup', false],
+  ['Behind the scenes reel', true], ['Sponsor thank-you', false], ['Volunteer team', false]];
+// ======================================
+
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const photo = (path, alt, cls = '') =>
+  `<div class="ph ${cls}"><img loading="lazy" src="${path}" alt="${esc(alt)}" onerror="this.remove()"><span>${path}</span></div>`;
+
+document.getElementById('team').innerHTML = TEAM.map(([name, role, grade, bio]) => `
+  <div class="person">${photo(`images/team/${slug(name)}.jpg`, `Portrait of ${name}`, 'sq')}
+    <h3>${name}</h3><span class="role">${role} · ${grade}</span><p>${bio}</p></div>`).join('');
+
+const cards = (list, dir) => list.map(([title, desc, sponsor, isNew]) => `
+  <div class="card">${photo(`images/${dir}/${slug(title)}.jpg`, `${title} booth at the festival`)}
+    <div class="body">${isNew ? '<span class="tag solid">New</span>' : ''}<h3>${title}</h3><p>${desc}</p>
+    ${sponsor ? `<span class="tag">${sponsor}</span>` : ''}</div></div>`).join('');
+document.getElementById('gallery').innerHTML = GALLERY.map(([alt, n]) => photo(`images/gallery/photo-${n}.jpg`, alt)).join('');
+document.getElementById('ig').innerHTML = INSTAGRAM.map(([alt, reel], i) => `
+  <a href="https://www.instagram.com/harrison_japanese_festival/" target="_blank" rel="noopener" aria-label="${alt} on Instagram">
+    ${photo(`images/instagram/post-${i + 1}.jpg`, alt)}${reel ? '<span class="reel">Reel</span>' : ''}</a>`).join('');
+document.getElementById('games').innerHTML = cards(GAMES, 'game');
+document.getElementById('culture-list').innerHTML = cards(CULTURE, 'culture');
+
+// Festival date: show the date until the day ends, then switch to "TBA"
+function festivalIsOver(dateStr, now = new Date()) {
+  const end = new Date(dateStr + 'T23:59:59');
+  return now > end;
+}
+console.assert(festivalIsOver('2026-06-07', new Date('2026-06-08T09:00:00')) && !festivalIsOver('2026-06-07', new Date('2026-06-07T15:00:00')));
+
+const year = FESTIVAL.date.slice(0, 4);
+const when = document.getElementById('hero-when');
+if (festivalIsOver(FESTIVAL.date)) {
+  when.innerHTML = `<strong>Next festival: date TBA</strong> · Ma Riis Park, Harrison, NY · Free admission`;
+} else {
+  document.getElementById('hero-year').textContent = ` ${year}`;
+  when.innerHTML = `<strong>${FESTIVAL.dateLabel}</strong> · ${FESTIVAL.time} · ${FESTIVAL.location} · Free admission · Rain date: ${FESTIVAL.rainDate}`;
+}
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Hash routing: #home, #about, #festival, #game, #food, #culture, #sponsors, #report, #contact
+const pages = [...document.querySelectorAll('.page')];
+const nav = document.getElementById('nav');
+const menuBtn = document.querySelector('.menu-btn');
+function route() {
+  const name = location.hash.slice(1);
+  const target = pages.find(p => p.dataset.page === name) || pages[0];
+  pages.forEach(p => p.hidden = p !== target);
+  const current = target.dataset.page;
+  const parent = ['game', 'food', 'culture'].includes(current) ? 'festival' : null;
+  nav.querySelectorAll('a').forEach(a => {
+    const h = a.getAttribute('href').slice(1);
+    if (h === current || h === parent) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', nav.classList.toggle('open')));
+
+document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+  const el = document.getElementById(btn.dataset.copy);
+  try { await navigator.clipboard.writeText(el.textContent); btn.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren(el); btn.textContent = 'Selected'; }
+  setTimeout(() => btn.textContent = 'Copy', 1500);
+}));
+
+// shortcut: the form has no backend yet; connect it to a form service (e.g. Formspree) before launch
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('form-status').textContent = 'Preview only: messages aren’t sent yet. Please email harrisonjapanesefestival@gmail.com.';
+});
+</script>
