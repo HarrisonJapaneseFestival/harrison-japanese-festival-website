@@ -85,6 +85,15 @@ main { min-height: 60vh }
   border: 1px solid var(--line); display: grid; place-items: center; text-align: center }
 .ph span { font-size: .8rem; color: var(--muted); padding: .5rem; max-width: 80% }
 .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+/* report slideshow: photos stacked, the current one fades in */
+.slides img { opacity: 0 } .slides img.on { opacity: 1 }
+@media (prefers-reduced-motion: no-preference) { .slides img { transition: opacity 1.2s ease } }
+.slide-title { position: absolute; inset: auto 0 0 0; z-index: 1; margin: 0; max-width: none; padding: 4rem 10rem 1.2rem 1.4rem; text-align: left;
+  color: #fff; font: 600 clamp(1.6rem, 4vw, 2.8rem)/1.1 var(--display); background: linear-gradient(transparent, rgb(0 0 0 / .6)); pointer-events: none }
+.slide-ctrl { position: absolute; right: .75rem; bottom: .75rem; z-index: 2; display: flex; gap: .4rem }
+.slide-btn { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 0;
+  background: rgb(0 0 0 / .6); color: #fff; font: 600 .95rem/1 var(--body); cursor: pointer }
+.slide-btn[data-step] { padding: 0 0 .15em; font-size: 1.6rem }  /* arrow glyphs sit low on the text line; lift them to the middle */
 .ph.tall { aspect-ratio: 4 / 5 } .ph.wide { aspect-ratio: 16 / 9 } .ph.sq { aspect-ratio: 1 }
 
 /* Home: one font, one size; color alone sets "Japanese" apart */
@@ -96,6 +105,10 @@ main { min-height: 60vh }
 .when { font-size: .92rem; color: var(--muted) }
 .when strong { color: var(--ink); font-weight: 600 }
 .hero-photos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem }
+/* stepped: the right column sits half a step lower */
+.hero-photos { padding-bottom: 3rem }
+.hero-photos .ph { border-radius: 18px }
+.hero-photos .ph:nth-child(even) { translate: 0 3rem }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem }
 .stats div { display: grid; gap: .2rem }
 .stats b { font: 700 clamp(1.8rem, 4vw, 2.6rem)/1 var(--display); color: var(--accent); font-variant-numeric: lining-nums proportional-nums; letter-spacing: -0.01em }
@@ -104,10 +117,31 @@ main { min-height: 60vh }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem }
 .jp { font-family: var(--display); color: var(--accent) }
 
+/* Home only: shibori-zome. Indigo vat shades, undyed white, one safflower (beni) red. */
+[data-page="home"] section + section { border-top: 0 }
+.dyed { position: relative; overflow: hidden }
+.dyed .wrap { position: relative }
+.dyed .btn { background: #c22f52; border-color: #c22f52 }
+.dyed .btn.ghost { background: var(--bg); border-color: var(--accent) }
+/* ring markings: --s size, --o strength, --d bloom delay, --t seconds per turn */
+.kumo { position: absolute; width: var(--s); aspect-ratio: 1; translate: -50% -50%; opacity: var(--o); pointer-events: none;
+  background: url("images/shibori.svg") center / contain no-repeat }
+@media (prefers-reduced-motion: no-preference) {
+  .kumo { animation: bloom 2.2s cubic-bezier(.2,.7,.2,1) var(--d) backwards, turn var(--t) linear infinite }
+}
+@keyframes bloom { from { opacity: 0; scale: .3 } }
+@keyframes turn { to { rotate: 1turn } }
+[data-page="home"] .band { background: #e6eef9 }
+[data-page="home"] h2 { color: #14295e }
+[data-page="home"] .stats b { color: #1f4e9c }
+
 /* Gallery, video, Instagram */
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem }
-.gallery .ph { aspect-ratio: 1; border-radius: 8px }
-.gallery .ph:first-child { grid-column: span 2; grid-row: span 2 }
+/* rows of 3 that keep a 3:2 shape: the hovered photo takes twice the width (and so the height); its row-mates shrink in proportion */
+.gallery { display: grid; gap: .75rem }
+.g-row { display: flex; gap: .75rem; align-items: center }
+.g-row .ph { flex: 1 1 0; min-width: 0; aspect-ratio: 3 / 2; border-radius: 8px }
+.g-row .ph:hover { flex-grow: 2 }
+@media (prefers-reduced-motion: no-preference) { .g-row .ph { transition: flex-grow .45s ease } }
 .video { position: relative; display: block; border-radius: 10px }
 .play { position: absolute; inset: 0; margin: auto; width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center;
   background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 20px rgb(0 0 0 / .18); transition: transform .2s ease }
@@ -118,7 +152,6 @@ main { min-height: 60vh }
 .ig .reel { position: absolute; top: .4rem; right: .4rem; font-size: .7rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line) }
 @media (max-width: 760px) {
-  .gallery { grid-template-columns: repeat(2, 1fr) }
   .ig { grid-template-columns: repeat(3, 1fr) }
 }
 
@@ -135,12 +168,17 @@ main { min-height: 60vh }
 .link-card:hover h3 { color: var(--accent) }
 
 /* Team */
-.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1.5rem 1.25rem }
+.team { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 1.25rem }
+.team .person { width: calc((100% - 3 * 1.25rem) / 4) }
+@media (max-width: 1060px) { .team .person { width: calc((100% - 2 * 1.25rem) / 3) } }
+@media (max-width: 800px) { .team .person { width: calc((100% - 1.25rem) / 2) } }
+@media (max-width: 520px) { .team .person { width: 100% } }
+/* no photo yet: the img removes itself and this outline shows through */
+.team .ph { background: #dcebf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%235b7fa6' stroke-width='2.5'%3E%3Ccircle cx='50' cy='38' r='16'/%3E%3Cpath d='M20 84c0-18 13-28 30-28s30 10 30 28z' stroke-linejoin='round'/%3E%3C/svg%3E") center / cover }
+.team .ph span { display: none }
 .person { display: grid; gap: .55rem; align-content: start }
 .person .role { color: var(--accent); font-weight: 700; font-size: .9rem }
 .person p { color: var(--muted); font-size: .92rem }
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem }
-summary { cursor: pointer; font-weight: 700 }
 
 /* Sponsors */
 .tiers { display: grid; gap: .75rem }
@@ -214,7 +252,17 @@ footer b { color: var(--ink); font-family: var(--display) }
 <main>
 <!-- HOME -->
 <div class="page" data-page="home">
-  <section><div class="wrap hero">
+  <section class="dyed">
+    <i class="kumo" aria-hidden="true" style="left:100%;top:6%;--s:26rem;--o:0.55;--d:0s;--t:90s"></i>
+    <i class="kumo" aria-hidden="true" style="left:0%;top:96%;--s:20rem;--o:0.4;--d:.25s;--t:110s"></i>
+    <i class="kumo" aria-hidden="true" style="left:46%;top:4%;--s:11rem;--o:0.3;--d:.5s;--t:70s"></i>
+    <i class="kumo" aria-hidden="true" style="left:49%;top:98%;--s:13rem;--o:0.3;--d:.75s;--t:80s"></i>
+    <i class="kumo" aria-hidden="true" style="left:96%;top:94%;--s:15rem;--o:0.45;--d:1s;--t:100s"></i>
+    <i class="kumo" aria-hidden="true" style="left:51%;top:50%;--s:17rem;--o:0.28;--d:.15s;--t:95s"></i>
+    <i class="kumo" aria-hidden="true" style="left:27%;top:30%;--s:12rem;--o:0.13;--d:.4s;--t:85s"></i>
+    <i class="kumo" aria-hidden="true" style="left:20%;top:78%;--s:9rem;--o:0.14;--d:.65s;--t:75s"></i>
+    <i class="kumo" aria-hidden="true" style="left:74%;top:48%;--s:24rem;--o:0.25;--d:.9s;--t:120s"></i>
+    <div class="wrap hero">
     <div class="stack" style="gap:1.4rem">
       <h1 class="title">Harrison <em>Japanese</em> Festival<span class="t-year" id="hero-year"></span></h1>
       <p class="lead">A day of Japanese games, food, music and culture, planned and run by the students of Ichishibu for the whole Harrison community.</p>
@@ -225,19 +273,19 @@ footer b { color: var(--ink); font-family: var(--display) }
       <p class="when" id="hero-when"></p>
     </div>
     <div class="hero-photos">
-      <div class="ph sq"><img src="images/hero-1.jpg" alt="Crowds walking between festival booths at Ma Riis Park" onerror="this.remove()"><span>images/hero-1.jpg</span></div>
-      <div class="ph sq"><img src="images/hero-2.jpg" alt="Performers on the festival stage" onerror="this.remove()"><span>images/hero-2.jpg</span></div>
-      <div class="ph sq"><img src="images/hero-3.jpg" alt="Children playing a festival game" onerror="this.remove()"><span>images/hero-3.jpg</span></div>
-      <div class="ph sq"><img src="images/hero-4.jpg" alt="Japanese food being served at a booth" onerror="this.remove()"><span>images/hero-4.jpg</span></div>
+      <div class="ph sq"><img src="images/hero-1.jpg" alt="Families, some in yukata, walking past booths under the trees at Ma Riis Park" onerror="this.remove()"><span>images/hero-1.jpg</span></div>
+      <div class="ph sq"><img src="images/hero-2.jpg" alt="Children playing at a game booth under a Japanese festival banner" onerror="this.remove()"><span>images/hero-2.jpg</span></div>
+      <div class="ph sq"><img src="images/hero-3.jpg" alt="Crowds lining up at booths and tents on a sunny festival day" onerror="this.remove()"><span>images/hero-3.jpg</span></div>
+      <div class="ph sq"><img src="images/hero-4.jpg" alt="Dancers in happi coats dancing in front of the festival stage" onerror="this.remove()"><span>images/hero-4.jpg</span></div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap stack" style="gap:1.75rem">
-    <span class="eyebrow">The 2025 festival in numbers</span>
+    <span class="eyebrow">The 2026 festival in numbers</span>
     <div class="stats">
-      <div><b>~2,000</b><span>visitors in one day</span></div>
+      <div><b>~3,000</b><span>visitors in one day</span></div>
       <div><b>21</b><span>game, food and culture booths</span></div>
-      <div><b>11</b><span>performing groups on stage</span></div>
+      <div><b>12</b><span>performing groups on stage</span></div>
       <div><b>40+</b><span>student organizers</span></div>
     </div>
   </div></section>
@@ -249,13 +297,13 @@ footer b { color: var(--ink); font-family: var(--display) }
       <p>More than 40 Harrison High School students plan every part of the festival, from game booths and food to the stage program and sponsorships.</p>
       <div class="row"><a class="btn ghost" href="#about">Meet the members</a></div>
     </div>
-    <div class="ph wide"><img loading="lazy" src="images/ichishibu-group.jpg" alt="Ichishibu student members at the festival" onerror="this.remove()"><span>Group photo · images/ichishibu-group.jpg</span></div>
+    <div class="ph wide"><img loading="lazy" src="images/ichishibu-group.jpg" alt="Ichishibu students in matching tie-dye shirts on the festival stage, holding the Harrison Japanese Festival banner" onerror="this.remove()"><span>Group photo · images/ichishibu-group.jpg</span></div>
   </div></section>
 
   <section><div class="wrap stack" style="gap:1.5rem">
     <div class="row" style="justify-content:space-between">
       <h2>Photo gallery</h2>
-      <a href="#report">Read the 2025 event report</a>
+      <a href="#report">Read the 2026 event report</a>
     </div>
     <div class="gallery" id="gallery"></div>
   </div></section>
@@ -296,13 +344,41 @@ footer b { color: var(--ink); font-family: var(--display) }
     </div>
   </div></section>
   <section><div class="wrap stack" style="gap:2rem">
-    <h2>2026 Leadership</h2>
+    <h2>2027 Leadership</h2>
     <div class="team" id="team"></div>
-    <div class="stack">
-      <details><summary>Former members (2025)</summary><p class="note">Member list to be added.</p></details>
-      <details><summary>Former members (2024)</summary><p class="note">Member list to be added.</p></details>
+    <div class="row" style="justify-content:center">
+      <a class="btn ghost" href="#leadership-2026">Former members (2026)</a>
+      <a class="btn ghost" href="#former-2025">Former members (2025)</a>
+      <a class="btn ghost" href="#former-2024">Former members (2024)</a>
     </div>
   </div></section>
+</div>
+
+<!-- LEADERSHIP 2026 -->
+<div class="page" data-page="leadership-2026" hidden>
+  <section class="page-head"><div class="wrap stack">
+    <h1>Former members (2026)</h1>
+    <div class="row"><a class="btn ghost" href="#about">Back to About Us</a></div>
+  </div></section>
+  <section><div class="wrap stack"><div class="team" id="team-2026"></div></div></section>
+</div>
+
+<!-- FORMER MEMBERS 2025 -->
+<div class="page" data-page="former-2025" hidden>
+  <section class="page-head"><div class="wrap stack">
+    <h1>Former members (2025)</h1>
+    <div class="row"><a class="btn ghost" href="#about">Back to About Us</a></div>
+  </div></section>
+  <section><div class="wrap stack"><div class="team" id="team-2025"></div></div></section>
+</div>
+
+<!-- FORMER MEMBERS 2024 -->
+<div class="page" data-page="former-2024" hidden>
+  <section class="page-head"><div class="wrap stack">
+    <h1>Former members (2024)</h1>
+    <div class="row"><a class="btn ghost" href="#about">Back to About Us</a></div>
+  </div></section>
+  <section><div class="wrap stack"><div class="team" id="team-2024"></div></div></section>
 </div>
 
 <!-- FESTIVAL OVERVIEW -->
@@ -313,9 +389,9 @@ footer b { color: var(--ink); font-family: var(--display) }
   </div></section>
   <section><div class="wrap grid">
     <a class="card link-card" href="#game"><div class="ph"><img loading="lazy" src="images/festival-game.jpg" alt="Child tossing rings at the ring toss booth" onerror="this.remove()"><span>images/festival-game.jpg</span></div>
-      <div class="body"><h3>Game</h3><p>Seven handmade booths, from super ball scooping to whack-a-mole. Win points, trade them for prizes.</p></div></a>
-    <a class="card link-card" href="#food"><div class="ph"><img loading="lazy" src="images/festival-food.jpg" alt="Takoyaki cooking on a griddle" onerror="this.remove()"><span>images/festival-food.jpg</span></div>
-      <div class="body"><h3>Food</h3><p>Takoyaki, yakisoba, okonomiyaki and matcha, made by Japanese food professionals.</p></div></a>
+      <div class="body"><h3>Game</h3><p>Seven handmade booths, from bouncy ball catching to whack-a-mole. Win points, trade them for prizes.</p></div></a>
+    <a class="card link-card" href="#food"><div class="ph"><img loading="lazy" src="images/festival-food.jpg" alt="Visitors buying food tickets, with the menu board out front" onerror="this.remove()"><span>images/festival-food.jpg</span></div>
+      <div class="body"><h3>Food</h3><p>Yakisoba, okonomiyaki, skewers, Japanese sweets, cotton candy and popcorn from four local vendors.</p></div></a>
     <a class="card link-card" href="#culture"><div class="ph"><img loading="lazy" src="images/festival-culture.jpg" alt="Visitor writing kanji with a calligraphy brush" onerror="this.remove()"><span>images/festival-culture.jpg</span></div>
       <div class="body"><h3>Culture</h3><p>Calligraphy, shibori tie-dye, traditional toys, katana lessons and kamishibai storytelling.</p></div></a>
   </div></section>
@@ -335,12 +411,13 @@ footer b { color: var(--ink); font-family: var(--display) }
   <section class="page-head"><div class="wrap split">
     <div class="stack">
       <h1>Taste the culture of Japan</h1>
-      <p class="lead">Traditional dishes like takoyaki, yakisoba and matcha, made by Japanese food professionals. For a moment, it feels like you've stepped into a summer festival in Japan.</p>
+      <p class="lead">Yakisoba, okonomiyaki, grilled skewers and sweets like dango and daifuku. For a moment, it feels like you’ve stepped into a summer festival in Japan.</p>
+      <ul class="note"><li>Oishinbo: okonomiyaki, yakisoba, skewers, sweets and drinks</li><li>Sakura Gakuen: cotton candy</li><li>Harrison Fire Department: popcorn</li><li>Crispin Dopamine, new this year</li></ul>
     </div>
-    <div class="ph"><img loading="lazy" src="images/food-hero.jpg" alt="Plates of yakisoba and takoyaki at a food booth" onerror="this.remove()"><span>images/food-hero.jpg</span></div>
+    <div class="ph"><img loading="lazy" src="images/food-hero.jpg" alt="Visitors buying food tickets, with the menu board out front" onerror="this.remove()"><span>images/food-hero.jpg</span></div>
   </div></section>
   <section><div class="wrap trio">
-    <div class="ph"><img loading="lazy" src="images/food-1.jpg" alt="Takoyaki being turned on the grill" onerror="this.remove()"><span>images/food-1.jpg</span></div>
+    <div class="ph"><img loading="lazy" src="images/food-1.jpg" alt="Skewers on the grill" onerror="this.remove()"><span>images/food-1.jpg</span></div>
     <div class="ph"><img loading="lazy" src="images/food-2.jpg" alt="Yakisoba cooking on a flat-top grill" onerror="this.remove()"><span>images/food-2.jpg</span></div>
     <div class="ph"><img loading="lazy" src="images/food-3.jpg" alt="Cups of iced matcha" onerror="this.remove()"><span>images/food-3.jpg</span></div>
   </div></section>
@@ -371,11 +448,10 @@ footer b { color: var(--ink); font-family: var(--display) }
       <div class="tier"><h3>Silver<small>$150–$299</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Silver sponsor</a></div></div>
       <div class="tier"><h3>Bronze<small>Under $150</small></h3><div class="logos"><span class="logo">Kyoshin USA, Inc.</span></div></div>
     </div>
-    <details><summary>2024 and 2025 sponsors</summary><p class="note">Sponsor list to be added.</p></details>
     <div class="callout">
       <h2>We are looking for sponsors</h2>
       <p>The Harrison Japanese Festival is a non-profit event. Proceeds after operating costs are donated to the Town/Village of Harrison and to communities in Japan affected by earthquakes.</p>
-      <p>In 2025 the festival welcomed about 2,000 visitors. Sponsors are featured on this site, at the sponsor booth, and on the festival stage.</p>
+      <p>In 2026 the festival welcomed about 3,000 visitors. Sponsors are featured on this site, at the sponsor booth, and on the festival stage.</p>
       <div class="row"><a class="btn" href="#contact">Start now</a><span class="note">Tiers from under $150 to $1,000+</span></div>
     </div>
     <h2>Sponsorship tiers</h2>
@@ -400,28 +476,32 @@ footer b { color: var(--ink); font-family: var(--display) }
 <!-- EVENT REPORT -->
 <div class="page" data-page="report" hidden>
   <section class="page-head"><div class="wrap stack">
-    <h1>The 2025 festival</h1>
-    <div class="facts"><span><b>Sunday, June 8, 2025</b></span><span>Ma Riis Park, in front of Harrison Town Hall</span><span><b>~2,000</b> visitors</span></div>
-    <div class="ph wide" style="margin-top:1rem"><img loading="lazy" src="images/report-2025.jpg" alt="Wide view of the 2025 festival crowd in Ma Riis Park" onerror="this.remove()"><span>images/report-2025.jpg</span></div>
+    <h1>The 2026 festival</h1>
+    <div class="facts"><span><b>Sunday, June 7, 2026</b></span><span>Ma Riis Park, in front of Harrison Town Hall</span><span><b>~3,000</b> visitors</span><span><b>$7,782.80</b> donated</span></div>
+    <div class="ph wide slides" id="slides" style="margin-top:1rem" role="region" aria-roledescription="slideshow" aria-label="Photos from the 2026 festival">
+      <p class="slide-title">Matsuri from our eyes</p>
+      <div class="slide-ctrl"><button class="slide-btn" type="button" data-step="-1" aria-label="Previous photo">‹</button><button class="slide-btn" type="button" id="slide-pause">Pause</button><button class="slide-btn" type="button" data-step="1" aria-label="Next photo">›</button></div></div>
   </div></section>
   <section><div class="wrap report">
-    <div class="card"><div class="body"><span class="tag">Event &amp; Stage</span><h3>11 groups, 7 events</h3>
-      <ul><li>Karate, kendo, bon dance and music performances</li><li>Rock-paper-scissors, quizzes, ball toss and a Bingo Task Rally raffle</li><li>Prizes from Hajime Japanese Restaurant, ON-TIME LIMOUSINE and Rye Racquet Club</li></ul>
-      <p class="leaders">Leaders: Mei Maehara, Hina Kamada</p></div></div>
-    <div class="card"><div class="body"><span class="tag">Game</span><h3>8 booths, ~$4,500 in tickets</h3>
-      <ul><li>All games rebuilt from wood so they last for future festivals</li></ul>
-      <p class="leaders">Leaders: Kanta Oka, Kosuke Minami</p></div></div>
-    <div class="card"><div class="body"><span class="tag">Food</span><h3>7 booths</h3>
-      <ul><li>Oishimbo: okonomiyaki, yakisoba, drinks</li><li>Sakura Gakuen: cotton candy</li><li>Karls Balls: takoyaki</li><li>Harrison Fire Department: popcorn</li><li>Tomiz: pastries</li></ul>
+    <div class="card"><div class="body"><span class="tag">Event &amp; Stage</span><h3>12 groups on stage</h3>
+      <ul><li>Performances by Ayame &amp; Shihoko, Kyokushin NY Karate, Enshinkan Dojo, Ken-zen Dojo, The World Voice Ensemble, Triple D Dance Unlimited, Eren and Yuumi, Oishinbo’s Heday Takada and First Spark Dance</li><li>Workshops with Biwanko Japanese Taiko Group, Time 4 Tea and Bon-dan NYC</li><li>Bean bag toss and Bingo twice each, then Sōran-bushi and a raffle to close the day</li></ul>
+      <p class="leaders">Leader: Mei Maehara</p></div></div>
+    <div class="card"><div class="body"><span class="tag">Game</span><h3>7 booths, $6,116 in tickets</h3>
+      <ul><li>Bouncy ball catching, yo-yo fishing, Corinth game, azuki game, ring toss, whack-a-mole and demon beanbag toss</li></ul>
+      <p class="leaders">Leader: Kosuke Minami</p></div></div>
+    <div class="card"><div class="body"><span class="tag">Food</span><h3>4 vendors</h3>
+      <ul><li>Oishinbo: okonomiyaki, yakisoba, drinks</li><li>Sakura Gakuen: cotton candy</li><li>Harrison Fire Department: popcorn</li><li>Crispin Dopamine, new this year</li></ul>
       <p class="leaders">Leader: Iroha Kawata</p></div></div>
     <div class="card"><div class="body"><span class="tag">Culture</span><h3>6 booths</h3>
-      <ul><li>Calligraphy, origami, toys, photo booth, shibori and sword (Manami Palmini)</li><li>Calligraphy and shibori were the most popular</li></ul>
-      <p class="leaders">Leaders: Sei Shinozaki, Miho Masumura</p></div></div>
+      <ul><li>Photo booth and omikuji, shibori dyeing, calligraphy, kamishibai, katana workshop and Japanese toys</li></ul>
+      <p class="leaders">Leader: Miho Masumura</p></div></div>
     <div class="card"><div class="body"><span class="tag">Sponsor</span><h3>Sponsors on display</h3>
       <ul><li>Sponsor pamphlets and posters at the sponsor booth</li><li>Fans printed with sponsor logos handed out to visitors</li></ul>
-      <p class="leaders">Leaders: Kent Koyama, Aoi</p></div></div>
+      <p class="leaders">Leader: Kent Koyama</p></div></div>
     <div class="card"><div class="body"><span class="tag solid">Special exhibit</span><h3>Earthquake exhibit</h3>
-      <ul><li>Panels on the Noto, Great East Japan, Great Kanto and Hanshin-Awaji earthquakes</li><li>About $40 donated by visitors</li></ul></div></div>
+      <ul><li>Panels on the Noto, Great East Japan, Great Kanto and Hanshin-Awaji earthquakes</li></ul></div></div>
+    <div class="card"><div class="body"><span class="tag solid">Donations</span><h3>$7,782.80 given away</h3>
+      <ul><li>Raised from game tickets ($6,116), T-shirts ($690), vendor fees ($800) and visitor donations ($176.80)</li><li>Town/Village of Harrison, $3,891.40: Recreation $1,945.70, Fire Department $972.85, Police $972.85</li><li>Earthquake relief, $3,891.40: Consulate $1,945.70, Fukushima Prefecture $1,945.70</li></ul></div></div>
   </div></section>
 </div>
 
@@ -470,42 +550,66 @@ const FESTIVAL = {
   location: 'Ma Riis Park, Harrison, NY',
 };
 
-const TEAM = [
-  ['Arata Yamazaki', 'President', 'Senior', 'Event team leader in year one and Vice President in year two. Plays varsity and club soccer.'],
-  ['Sei Shinozaki', 'Vice President', 'Senior', 'Leads the Culture and Sponsor teams. Plays varsity tennis.'],
-  ['Kanta Oka', 'Vice President', 'Junior', 'Leads the Game, PR, Event and Stage teams. Swims varsity and club.'],
-  ['Kaya Ito', 'Former President', 'College first-year', 'Now at Earlham College, playing NCAA Division III soccer.'],
-  ['Mei Maehara', 'Stage & Event Leader', 'Senior', 'Plans the stage performances and hosts on festival day. Former HHS drum major.'],
-  ['Iroha Kawata', 'Food Leader', 'Junior', 'Plays first violin in the strings orchestra.'],
-  ['Miho Masumura', 'Culture Booth Leader', 'Senior', 'Plays in the orchestra and studies piano.'],
-  ['Kosuke Minami', 'Game Booth Leader', 'Senior', 'Runs the game booths and their handmade wooden games.'],
-  ['Haruki Matsunaga', 'Public Relations Leader', 'Sophomore', 'Plays varsity soccer.'],
-  ['Kent Koyama', 'Sponsor Leader', 'Junior', 'Three years with the festival.'],
-  ['Narumi Hoshi', 'Designer', 'Junior', 'Overall designer, working with each team’s designers.'],
+// 2027 leaders: blank until the new team is chosen; replace each line with [name, role, grade, description]
+const TEAM_2027 = Array.from({ length: 11 }, () => ['Name', 'Role', 'Grade', 'Description to be added.']);
+const TEAM_2024 = [
+  ['Kosuke Ejiri', 'President', 'Senior', 'Behind the success of the Harrison Japanese Festival 2024 is the establishment of an organization called “Ichishibu,” which serves as the foundation for the festival. This organization, which he founded as the representative, started as a new attempt to spread Japanese culture in the community. Although there have been many difficulties since its establishment, as the representative, I have taken responsibility and led the members toward our goal.'],
+  ['Tetta Murakami', 'Sponsor', 'Senior', 'The team sent out a steady stream of emails to more than 200 businesses and organizations to secure funds to operate the festival, and as a result, raised more than $7,000. While their efforts were not outstanding, they played an important role in laying the very foundation that would support the festival.'],
+  ['Kaya Ito', 'Public Relations', 'Junior', 'The PR team engaged in both digital and analog activities to increase visibility. The team posted more than 500 flyers around town and posted daily reels on Instagram to attract visitors in multiple ways. We had many visitors from inside and outside the community and played an important role in making the festival a great success.'],
+  ['Hikari Fujino', 'Stage', 'Senior', 'The stage team was in charge of emceeing the event on stage and managing the event in close cooperation with the event team, including prior contact with the groups performing on stage on the day of the event. As a result, the area in front of the stage was always crowded with visitors, creating a lively atmosphere throughout the day. The stage team’s precise preparation and flexible response further enhanced the excitement of the festival and provided an enjoyable time for all visitors.'],
+  ['Kento Honda', 'Game', 'Senior', 'The Games Team provided many Japanese games at the Harrison Japanese Festival 2024. Among them, “Whack-a-Mole” proved especially popular and was enjoyed by people of all ages, so much so that other groups requested it. Other games also brought smiles and fun to the faces of visitors, as the lines for the other games did not break throughout the event. The game corner was the most memorable part of the festival for the children and one of the main attractions of the festival.'],
+  ['Arata Yamazaki', 'Event', '', 'The event team was in charge of planning and organizing the task rally, which included on-stage rock-paper-scissors and quiz competitions, as well as the entire festival. We prepared prizes such as Hideki Matsui’s autographed ball, Amazon gift cards, and other luxury items to create an event that everyone, from adults to children, could get involved in. The event brought many smiles and moments of surprise to all visitors and contributed greatly to the overall excitement of the festival.'],
+  ['Naho Nakayamada', 'Culture', '', 'The cultural team decorated the festival with many booths under the theme of Japanese culture. From a photo booth with a torii gate in the background to an origami experience booth, there were many ways to make visitors feel familiar with Japanese traditions. The calligraphy booth was particularly popular. Local visitors who were unfamiliar with kanji enjoyed the experience of learning Japanese calligraphy with careful support from the staff. Many visitors also painted their faces, and it was impressive to see all visitors, regardless of race or background, having a good time while experiencing the charms of Japanese culture.'],
+  ['Kanata Tsunashima', 'Website', 'Senior', 'The website team created a site that would allow visitors to access all the necessary information, from festival announcements to the day’s schedule to information about the various booths. The website was an important platform for communicating details of the festival to the local community, especially for the first time this year. We pursued a visually appealing design and easy-to-understand navigation, and were able to attract many visitors to the site.'],
+];
+const TEAM_2025 = [
+  ['Kaya Ito', 'President', 'Senior', 'Kaya was born on October 8, 2006 in Kumamoto, Japan. Before she came to the U.S.A, she lived in France, Korea, and China for a total of 6 years. When she was 14, she came to the U.S due to her father’s job. Last year, as the leader of Public Relations, she recorded advertising videos for Instagram and YouTube and handed out flyers around town, as well as working on other tasks. This year, she will be the representative of the Japanese festival. She is the captain of club and varsity soccer team and coaches younger generations of people in her club.'],
+  ['Arata Yamazaki', 'Vice President', 'Junior', 'Arata was born in Japan and moved to the United States at 9 years old and is now 16 years old. In the last year’s Japanese festival, he was the leader of the event team. Starting this year, he will be the vice representative of the Japanese festival. He is a part of a soccer club team outside of school.'],
+  ['Kosuke Ejiri', 'Founder of Ichishibu / Former President', '', 'Kosuke Ejiri was born on March 16, 2006 in Kanagawa, Japan. He grew up in Kanagawa and Tokyo and came to New York when he was 16 due to his father’s job. 6 months after transferring to the school, he created the study group, Ichishibu, in hopes of helping the academics of the Japanese students. He then planned the Harrison Japanese Festival. As a leader, he put together and supervised the 7 groups, succeeded in the festival, and passed it on to the next generation. He will be attending the University of Washington fall 2024.'],
+  ['Mei Maehara', 'Event & Stage', 'Junior', 'Mei was born on March 21st 2008 in Tokyo and she moved to New York when she was 8 with her family. Last year she was an interviewer of the public relations group and she interviewed people who were involved in the festival as well as the members of Ichishibu. This year, she will be the leader of the stage and event group. Outside of school, she is involved in dance, band and many other activities.'],
+  ['Kanta Oka', 'Game', 'Sophomore', 'Born in Oita, Japan on March 19, 2009, he moved to the United States when he was 14. In the last festival, he appeared in a video as an interviewer for the public relations team and contributed to the festival by interviewing various teams and people. Starting this year, he will be in charge of leading the game’s team. He is also a member of the Varsity Swimming team, and his cheerful personality makes him a popular member of the team.'],
+  ['Chiharu Sato', 'Public Relations', 'Senior', 'Chiharu was born on September 24th, 2006 in Tokyo, Japan. She spent 16 years in Japan before coming to America and coming here was her first time living in a foreign country. Last year, being a part of the Public Relations group and accomplishing not commonly recognized, yet important tasks, she became a necessary part of Ichishibu. This year, she is the leader of the Public Relations team. She is also a part of the varsity basketball team and her teamwork stands out as a player.'],
+  ['Sei Shinozaki', 'Culture', 'Junior', 'Sei was born on December 12th, 2007 in Tokyo, Japan and came to America when he was 15. In the previous festival, he was the sub-leader for the Events team and contributed by preparing before and on the day of the festival. This year he will be the leader of the Culture team. He mainly plays tennis and often practices tennis in school on the weekends.'],
+  ['Kent Koyama', 'Sponsor', 'Sophomore', 'Kent was born on September 7th, 2008 in Nara, Japan and after he finished pre-school, he came to New York. In the last festival, he contributed by making the posters for the stage and the booths, and he also helped advertise the stage performances. This year, he is the leader of the Sponsor team and is responsible for supporting the festival by communicating with the sponsors.'],
+  ['Iroha Kawata', 'Food', 'Sophomore', 'Iroha was born on May 27, 2008 in Niigata, Japan and grew in Hyogo and Tokyo. She moved to New York when she was 16 years old because her father’s work. She is the leader of the food team, but she joins the festival for the first time. She was a member of volley ball club when she was a junior high school and a high school student. She began to learn violin when she was 4 years old, now she is a member of strings orchestra and playing first violin.'],
+];
+const TEAM_2026 = [
+  ['Arata Yamazaki', 'President', 'Senior', 'Arata was born in Japan and moved to the United States at 9 years old and is now 17 years old. In the first year of the Japanese festival, he was the leader of the event team, and last year he was the vice president. Starting this year, he will be the President of the Japanese festival. He is a part of both varsity soccer at school and competitive club soccer outside of school.'],
+  ['Sei Shinozaki', 'Vice President', 'Senior', 'Sei was born on December 12, 2007, in Japan and moved to the United States at 15 years old due to his dad’s job. In his first year, he was a vice leader of the event team, and in his second year, he led the Culture team. This year he became Vice president and he will be in charge of culture and sponsor team. He is a part of Varsity Tennis team at HHS.'],
+  ['Kanta Oka', 'Vice President', 'Junior', 'Kanta was born on March 19, 2009 in Oita, Japan and moved to the States at 14 years old. In his first year, he was the interviewer for our YouTube channel. In his second year, he led the game team. This year, he is the Vice President and in charge of Game, PR, Event, and Stage Team. He is also a part of the Swimming team at both the high school varsity and club team.'],
+  ['Kaya Ito', 'Former President', 'College first-year', 'Kaya was born on October 8, 2006, in Kumamoto, Japan. Before she came to the U.S.A, she lived in France, Korea, and China. When she was 14, she came to the U.S. due to her father’s job. In the first year of HJF, she was the leader of the Public Relations team, and last year she was the president of the Festival. She is attending Earlham College and playing soccer at the NCAA D3 level.'],
+  ['Mei Maehara', 'Stage & Event Leader', 'Senior', 'Mei Maehara was born in Tokyo on March 21, 2008, and moved to New York at age 8 due to her father’s work. The year before last, she worked as a public relations interviewer and assisted with YouTube filming. This year, continuing from last year, she will be in charge of the festival in various ways as an event and stage leader, including planning performances and hosting on the day. She was a drum major for the marching band at HHS and also tutors children learning dance and English.'],
+  ['Iroha Kawata', 'Food Leader', 'Junior', 'Iroha was born on May 27, 2008 in Niigata, Japan and grew in Hyogo and Tokyo. She moved to New York when she was 16 years old because her father’s work. She is the leader of the food team from last year. She was a member of volley ball club when she was a junior high school and a high school student. She began to learn violin when she was 4 years old, now she is a member of strings orchestra and playing first violin.'],
+  ['Miho Masumura', 'Culture Booth Leader', 'Senior', 'In her first year of the Harrison Japanese festival, she was involved in preparing for the festival, handling tasks such as creating posters. Last year, as the vice leader of the cultural booth, she assisted the leader while focusing on practical duties like planning, preparations, and managing operations on the day. This year, as the cultural booth leader, she is central to booth operations and is also working on new initiatives. She is in the school orchestra ensemble and is also dedicated to music, including piano.'],
+  ['Kosuke Minami', 'Game Booth Leader', 'Senior', 'Kosuke Minami was born on November 16, 2008, in Chiba, Japan, and moved to the United States at the age of 13 due to his dad’s job. Last year, he was the vice leader of the game team and he assisted the leader by making new games, preparing, and managing operations on the day. This year, he is continuing his efforts as the leader of the game booth, following on from last year.'],
+  ['Haruki Matsunaga', 'Public Relations Leader', 'Sophomore', 'Haruki was born on March 21, 2010, in Kanagawa, Japan. He moved to the Philippines at age 2 and has lived in countries including Sri Lanka and Germany. He returned to Japan in 2022, stayed for two years, and then moved to the United States. Last year, he participated as a volunteer. And this year, he became a PR team leader. He plays varsity soccer at school. While in Japan, he served as student council president and also utilized his strengths in areas where he could help others, such as tutoring for the SAT.'],
+  ['Kent Koyama', 'Sponsor Leader', 'Junior', 'Kent Koyama was born in 2008 Nara Japan, and moved to the United States at the age of six. Growing up between different cultures has influenced his perspective and encouraged a thoughtful and observant approach to new environments. He has been involved in the Japanese Harrison Festival for three years, serving as a sponsor leader during the second festival and continuing in the same role this year.'],
+  ['Narumi Hoshi', 'Designer', 'Junior', 'Last year, she served as a vice leader of a food booth, supporting the leader while being involved in the booth’s store operations. This year, she is utilizing her skills in art and design to work as an overall designer, collaborating with designers from each department.'],
 ];
 
 const GAMES = [
+  ['Bouncy Ball Catching', 'Scoop floating bouncy balls with a poi, a paper-mesh scoop, before it tears.'],
+  ['Yo-Yo Fishing', 'Catch a water balloon with a koyori, a twisted-paper hook.', 'Sponsored by JETAANY'],
+  ['Corinth Game', 'Roll 3 marbles across a peg board into zones worth 10 to 100 points. Easy and challenging boards.'],
+  ['Azuki Game', 'Move as many of the 25 beans as you can with chopsticks in 45 seconds. 1 point each.'],
   ['Ring Toss', 'Toss 3 rings. Each ring that lands is 1 point, and points trade for prizes. Throwing distance changes by age.'],
-  ['Demon Bean Bag Toss', 'Throw bean bags at the demon. Harder zones score more points.', 'Sponsored by Sakura Gakuen'],
-  ['Super Ball Scooping', 'Scoop floating balls with a poi, a paper-mesh scoop, before it tears.'],
-  ['Korint Game', 'Roll 3 marbles across a peg board into zones worth 10 to 100 points. Easy and challenging boards.'],
-  ['Bean Transfer Game', 'Move as many of the 25 beans as you can with chopsticks in 45 seconds. 1 point each.'],
   ['Whack-a-Mole', '30 seconds, 1 point per hit. Speed adjusts for each player.'],
-  ['Yo-Yo Fishing', 'Catch a water balloon with a koyori, a twisted-paper hook.', 'Sponsored by JETAANY', true],
+  ['Demon Beanbag Toss', 'Throw beanbags at the demon. Harder zones score more points.', 'Sponsored by Sakura Gakuen'],
 ];
 
 const CULTURE = [
   ['Photo & Omikuji', 'Take a photo at the torii gate and draw a paper fortune.'],
+  ['Shibori Dyeing', 'Dye your own handkerchief, or buy a festival T-shirt.'],
   ['Calligraphy', 'Write kanji with a brush and ink. Beginners welcome.'],
-  ['Japanese Tie-Dye (Shibori)', 'Dye your own handkerchief, or buy a festival T-shirt.'],
-  ['Japanese Toys', 'Try kendama, koma, daruma-otoshi and hagoita, and get on the kendama high-score board.', null, true],
-  ['Katana', 'Learn basic sword movements from an experienced instructor.'],
-  ['Kamishibai', 'Illustrated folktales told in Japanese and English by Rye Neck students.'],
+  ['Kamishibai', 'Illustrated folktales told in Japanese and English.'],
+  ['Katana Workshop', 'Learn basic sword movements from an experienced instructor.'],
+  ['Japanese Toys', 'Try kendama, koma, daruma-otoshi and hagoita, and get on the kendama high-score board.'],
 ];
 const GALLERY = [
-  ['Crowd at Ma Riis Park on festival day', 1], ['Kids at the super ball scooping booth', 2], ['Bon dance on the main stage', 3],
-  ['Takoyaki on the grill', 4], ['Calligraphy booth', 5], ['Shibori tie-dye handkerchiefs', 6], ['Ichishibu volunteers', 7],
-  ['Ring toss prizes', 8], ['Earthquake exhibit panels', 9],
+  ['Students playing taiko drums on the festival stage', 1], ['Kids scooping bouncy balls from a pool at the super ball booth', 2],
+  ['Game booths and tents spread across the lawn', 3], ['Students running the Corinth game booth with hand-painted boards', 4],
+  ['Visitors buying food tickets, with the menu board out front', 5], ['Demon beanbag toss game set up on a pink mat', 6],
+  ['A child playing at the whack-a-mole booth', 7], ['Families at the azuki game booth', 8], ['Visitors walking the path between booths under the trees', 9],
 ];
 // [caption, isReel]. Replace the images in images/instagram/ with your latest posts.
 const INSTAGRAM = [['Festival recap reel', true], ['Booth preview', false], ['Stage lineup', false],
@@ -517,15 +621,20 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 const photo = (path, alt, cls = '') =>
   `<div class="ph ${cls}"><img loading="lazy" src="${path}" alt="${esc(alt)}" onerror="this.remove()"><span>${path}</span></div>`;
 
-document.getElementById('team').innerHTML = TEAM.map(([name, role, grade, bio]) => `
+const team = (id, list) => document.getElementById(id).innerHTML = list.map(([name, role, grade, bio]) => `
   <div class="person">${photo(`images/team/${slug(name)}.jpg`, `Portrait of ${name}`, 'sq')}
-    <h3>${name}</h3><span class="role">${role} · ${grade}</span><p>${bio}</p></div>`).join('');
+    <h3>${name}</h3><span class="role">${[role, grade].filter(Boolean).join(' · ')}</span><p>${bio}</p></div>`).join('');
+team('team', TEAM_2027);
+team('team-2026', TEAM_2026);
+team('team-2025', TEAM_2025);
+team('team-2024', TEAM_2024);
 
 const cards = (list, dir) => list.map(([title, desc, sponsor, isNew]) => `
   <div class="card">${photo(`images/${dir}/${slug(title)}.jpg`, `${title} booth at the festival`)}
     <div class="body">${isNew ? '<span class="tag solid">New</span>' : ''}<h3>${title}</h3><p>${desc}</p>
     ${sponsor ? `<span class="tag">${sponsor}</span>` : ''}</div></div>`).join('');
-document.getElementById('gallery').innerHTML = GALLERY.map(([alt, n]) => photo(`images/gallery/photo-${n}.jpg`, alt)).join('');
+document.getElementById('gallery').innerHTML = Array.from({ length: Math.ceil(GALLERY.length / 3) }, (_, r) =>
+  `<div class="g-row">${GALLERY.slice(r * 3, r * 3 + 3).map(([alt, n]) => photo(`images/gallery/photo-${n}.jpg`, alt)).join('')}</div>`).join('');
 document.getElementById('ig').innerHTML = INSTAGRAM.map(([alt, reel], i) => `
   <a href="https://www.instagram.com/harrison_japanese_festival/" target="_blank" rel="noopener" aria-label="${alt} on Instagram">
     ${photo(`images/instagram/post-${i + 1}.jpg`, alt)}${reel ? '<span class="reel">Reel</span>' : ''}</a>`).join('');
@@ -553,22 +662,52 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const pages = [...document.querySelectorAll('.page')];
 const nav = document.getElementById('nav');
 const menuBtn = document.querySelector('.menu-btn');
+const closeMenu = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false') };
 function route() {
   const name = location.hash.slice(1);
   const target = pages.find(p => p.dataset.page === name) || pages[0];
   pages.forEach(p => p.hidden = p !== target);
   const current = target.dataset.page;
-  const parent = ['game', 'food', 'culture'].includes(current) ? 'festival' : null;
+  const parent = ['game', 'food', 'culture'].includes(current) ? 'festival' : /^(former|leadership)-/.test(current) ? 'about' : null;
   nav.querySelectorAll('a').forEach(a => {
     const h = a.getAttribute('href').slice(1);
     if (h === current || h === parent) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+  closeMenu();
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
 route();
 menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', nav.classList.toggle('open')));
+// tapping anywhere outside the header, or pressing Escape, closes the open menu
+addEventListener('click', e => { if (!e.target.closest('header')) closeMenu() });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu() });
+// report slideshow: crossfades every 3 s; starts paused for reduced motion; buttons step or pause it
+const SLIDES = [
+  ['Families walking the path past the gazebo'], ['A volunteer in a red happi coat beside the stage'],
+  ['Two volunteers in blue happi coats'], ['Bon dance on the lawn in front of the stage'],
+  ['Kids drumming at the taiko workshop'], ['Two volunteers by the gazebo'], ['Visitors dancing along near the stage'],
+  ['Two volunteers at the information booth in the gazebo'], ['A crowd gathered in front of the stage'],
+  ['A volunteer at the Japanese toy booth'], ['Two volunteers by the torii gate'], ['Kendo demonstration on stage'],
+  ['A volunteer in a happi coat holding up a sign'], ['The festival banner and crowds on the lawn'],
+];
+const slides = document.getElementById('slides'), slideTitle = slides.querySelector('.slide-title'), pauseBtn = document.getElementById('slide-pause');
+slides.insertAdjacentHTML('afterbegin', SLIDES.map(([alt], i) =>
+  `<img src="images/report/slide-${String(i + 1).padStart(2, '0')}.jpg" alt="${alt}"${i ? '' : ' class="on"'}>`).join(''));
+const slideImgs = slides.querySelectorAll('img');
+let slide = 0, slideTimer = null;
+const showSlide = n => {
+  slideImgs[slide].classList.remove('on');
+  slide = (n + slideImgs.length) % slideImgs.length;
+  slideImgs[slide].classList.add('on');
+  syncTitle();
+};
+const syncTitle = () => slideTitle.hidden = slide !== 0 && slideTimer !== null;
+const playSlides = () => { slideTimer = setInterval(() => showSlide(slide + 1), 3000); pauseBtn.textContent = 'Pause'; syncTitle() };
+const stopSlides = () => { clearInterval(slideTimer); slideTimer = null; pauseBtn.textContent = 'Play'; syncTitle() };
+slides.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => showSlide(slide + +b.dataset.step)));
+pauseBtn.addEventListener('click', () => slideTimer ? stopSlides() : playSlides());
+matchMedia('(prefers-reduced-motion: reduce)').matches ? stopSlides() : playSlides();
 
 document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
   const el = document.getElementById(btn.dataset.copy);
