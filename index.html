@@ -95,8 +95,6 @@ main { min-height: 60vh }
 .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center }
 .when { font-size: .92rem; color: var(--muted) }
 .when strong { color: var(--ink); font-weight: 600 }
-.crumb { font-size: .9rem; color: var(--muted) }
-.crumb a { color: var(--muted) }
 .hero-photos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem }
 .stats div { display: grid; gap: .2rem }
@@ -288,9 +286,8 @@ footer b { color: var(--ink); font-family: var(--display) }
 
 <!-- ABOUT -->
 <div class="page" data-page="about" hidden>
-  <section class="page-head"><div class="wrap split" style="align-items:start">
+  <section class="page-head"><div class="wrap split">
     <div class="stack">
-      <span class="crumb"><a href="#home">Home</a> / About Us</span>
       <h1>Ichishibu <span class="jp" lang="ja">いちしぶ</span></h1>
     </div>
     <div class="stack">
@@ -311,7 +308,6 @@ footer b { color: var(--ink); font-family: var(--display) }
 <!-- FESTIVAL OVERVIEW -->
 <div class="page" data-page="festival" hidden>
   <section class="page-head"><div class="wrap stack">
-    <span class="crumb"><a href="#home">Home</a> / Our Festival</span>
     <h1>One day of games, food and culture</h1>
     <p class="lead">Every booth is planned, built and staffed by student volunteers, with help from local partners and sponsors.</p>
   </div></section>
@@ -328,7 +324,6 @@ footer b { color: var(--ink); font-family: var(--display) }
 <!-- GAME -->
 <div class="page" data-page="game" hidden>
   <section class="page-head"><div class="wrap stack">
-    <span class="crumb"><a href="#festival">Our Festival</a> / Game</span>
     <h1>Game booths</h1>
     <p class="lead">Buy tickets, play, and trade your points for prizes. Most games can be adjusted for younger players.</p>
   </div></section>
@@ -339,7 +334,6 @@ footer b { color: var(--ink); font-family: var(--display) }
 <div class="page" data-page="food" hidden>
   <section class="page-head"><div class="wrap split">
     <div class="stack">
-      <span class="crumb"><a href="#festival">Our Festival</a> / Food</span>
       <h1>Taste the culture of Japan</h1>
       <p class="lead">Traditional dishes like takoyaki, yakisoba and matcha, made by Japanese food professionals. For a moment, it feels like you've stepped into a summer festival in Japan.</p>
     </div>
@@ -355,7 +349,6 @@ footer b { color: var(--ink); font-family: var(--display) }
 <!-- CULTURE -->
 <div class="page" data-page="culture" hidden>
   <section class="page-head"><div class="wrap stack">
-    <span class="crumb"><a href="#festival">Our Festival</a> / Culture</span>
     <h1>Culture booths</h1>
     <p class="lead">Try a traditional craft, learn a little Japanese, or take home your fortune.</p>
   </div></section>
@@ -365,7 +358,6 @@ footer b { color: var(--ink); font-family: var(--display) }
 <!-- SPONSORS -->
 <div class="page" data-page="sponsors" hidden>
   <section class="page-head"><div class="wrap stack">
-    <span class="crumb"><a href="#home">Home</a> / Sponsors</span>
     <h1>Sponsors</h1>
     <p class="lead">Thank you to the businesses and organizations that make a free festival possible.</p>
   </div></section>
@@ -408,7 +400,6 @@ footer b { color: var(--ink); font-family: var(--display) }
 <!-- EVENT REPORT -->
 <div class="page" data-page="report" hidden>
   <section class="page-head"><div class="wrap stack">
-    <span class="crumb"><a href="#home">Home</a> / Event Report</span>
     <h1>The 2025 festival</h1>
     <div class="facts"><span><b>Sunday, June 8, 2025</b></span><span>Ma Riis Park, in front of Harrison Town Hall</span><span><b>~2,000</b> visitors</span></div>
     <div class="ph wide" style="margin-top:1rem"><img loading="lazy" src="images/report-2025.jpg" alt="Wide view of the 2025 festival crowd in Ma Riis Park" onerror="this.remove()"><span>images/report-2025.jpg</span></div>
@@ -437,11 +428,10 @@ footer b { color: var(--ink); font-family: var(--display) }
 <!-- CONTACT / SPONSORSHIP -->
 <div class="page" data-page="contact" hidden>
   <section class="page-head"><div class="wrap stack">
-    <span class="crumb"><a href="#home">Home</a> / Contact Us</span>
     <h1>Get in touch</h1>
     <p class="lead">Questions about sponsoring, volunteering or performing? Send us a message and we'll reply by email.</p>
   </div></section>
-  <section><div class="wrap split" style="align-items:start">
+  <section><div class="wrap split">
     <div class="stack">
       <h2>Send a message</h2>
       <p>Interested in sponsoring? Choose a tier in the form, or see the <a href="#sponsors">tiers and benefits</a>.</p>
