@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harrison Japanese Festival</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Harrison Japanese Festival: a free, student-run Japanese summer festival at Ma Riis Park in Harrison, NY.">
@@ -38,7 +39,7 @@ a { color: var(--accent) }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r) }
-.stack { display: grid; gap: 1rem }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem }
 .eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted) }
 .lead { font-size: 1.12rem; color: var(--muted) }
 .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.3rem; border-radius: 999px; font: 700 .95rem var(--body);
@@ -130,6 +131,7 @@ main { min-height: 60vh }
   .kumo { animation: bloom 2.2s cubic-bezier(.2,.7,.2,1) var(--d) backwards, turn var(--t) linear infinite }
 }
 @keyframes bloom { from { opacity: 0; scale: .3 } }
+@media (max-width: 760px) { .kumo { opacity: calc(var(--o) * .45) } }  /* text runs over the rings on phones; fade them so it stays readable */
 @keyframes turn { to { rotate: 1turn } }
 [data-page="home"] .band { background: #e6eef9 }
 [data-page="home"] h2 { color: #14295e }
@@ -137,7 +139,7 @@ main { min-height: 60vh }
 
 /* Gallery, video, Instagram */
 /* rows of 3 that keep a 3:2 shape: the hovered photo takes twice the width (and so the height); its row-mates shrink in proportion */
-.gallery { display: grid; gap: .75rem }
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem }
 .g-row { display: flex; gap: .75rem; align-items: center }
 .g-row .ph { flex: 1 1 0; min-width: 0; aspect-ratio: 3 / 2; border-radius: 8px }
 .g-row .ph:hover { flex-grow: 2 }
@@ -146,13 +148,13 @@ main { min-height: 60vh }
 .play { position: absolute; inset: 0; margin: auto; width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center;
   background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 20px rgb(0 0 0 / .18); transition: transform .2s ease }
 .video:hover .play { transform: scale(1.06) }
-.ig { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem }
+.ig { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem }
 .ig a { position: relative; display: block; color: inherit }
 .ig .ph { aspect-ratio: 1; border-radius: 6px }
 .ig .reel { position: absolute; top: .4rem; right: .4rem; font-size: .7rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line) }
 @media (max-width: 760px) {
-  .ig { grid-template-columns: repeat(3, 1fr) }
+  .ig { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 }
 
 /* Cards */
