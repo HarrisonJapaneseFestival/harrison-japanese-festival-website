@@ -151,7 +151,7 @@ main { min-height: 60vh }
 .video:hover .play { transform: scale(1.06) }
 .ig { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem }
 .ig a { position: relative; display: block; color: inherit }
-.ig .ph { aspect-ratio: 1; border-radius: 6px }
+.ig .ph { aspect-ratio: 4 / 5; border-radius: 6px }
 .ig .reel { position: absolute; top: .4rem; right: .4rem; font-size: .7rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line) }
 @media (max-width: 760px) {
@@ -498,7 +498,7 @@ footer b { color: var(--ink); font-family: var(--display) }
     <div class="card"><div class="body"><span class="tag">Event &amp; Stage</span><h3>12 groups on stage</h3>
       <ul><li>Performances by Ayame &amp; Shihoko, Kyokushin NY Karate, Enshinkan Dojo, Ken-zen Dojo, The World Voice Ensemble, Triple D Dance Unlimited, Eren and Yuumi, Oishinbo’s Heday Takada and First Spark Dance</li><li>Workshops with Biwanko Japanese Taiko Group, Time 4 Tea and Bon-dan NYC</li><li>Bean bag toss and Bingo twice each, then Sōran-bushi and a raffle to close the day</li></ul>
       <p class="leaders">Leader: Mei Maehara</p></div></div>
-    <div class="card"><div class="body"><span class="tag">Game</span><h3>7 booths, $6,116 in tickets</h3>
+    <div class="card"><div class="body"><span class="tag">Game</span><h3>7 booths</h3>
       <ul><li>Bouncy ball catching, yo-yo fishing, Corinth game, azuki game, ring toss, whack-a-mole and demon beanbag toss</li></ul>
       <p class="leaders">Leader: Kosuke Minami</p></div></div>
     <div class="card"><div class="body"><span class="tag">Food</span><h3>4 vendors</h3>
@@ -513,7 +513,7 @@ footer b { color: var(--ink); font-family: var(--display) }
     <div class="card"><div class="body"><span class="tag solid">Special exhibit</span><h3>Earthquake exhibit</h3>
       <ul><li>Panels on the Noto, Great East Japan, Great Kanto and Hanshin-Awaji earthquakes</li></ul></div></div>
     <div class="card"><div class="body"><span class="tag solid">Donations</span><h3>$7,782.80 given away</h3>
-      <ul><li>Raised from game tickets ($6,116), T-shirts ($690), vendor fees ($800) and visitor donations ($176.80)</li><li>Town/Village of Harrison, $3,891.40: Recreation $1,945.70, Fire Department $972.85, Police $972.85</li><li>Earthquake relief, $3,891.40: Consulate $1,945.70, Fukushima Prefecture $1,945.70</li></ul></div></div>
+      <ul><li>Raised from tickets ($6,116), T-shirts ($690), vendor fees ($800) and visitor donations ($176.80)</li><li>Town/Village of Harrison, $3,891.40: Recreation $1,945.70, Fire Department $972.85, Police $972.85</li><li>Earthquake relief, $3,891.40: Consulate $1,945.70, Fukushima Prefecture $1,945.70</li></ul></div></div>
   </div></section>
 </div>
 
@@ -566,14 +566,13 @@ const FESTIVAL = {
 const TEAM_2027 = [
   ['Kanta Oka', 'President', 'Senior', 'Kanta was born on March 19, 2009 in Oita, Japan and moved to the States at 14 years old. In his first year, he was the interviewer for our YouTube channel. In his second year, he led the game team, and last year, as Vice President, he oversaw the Game, PR, Event, and Stage teams. This year, he is the President of the festival and is in charge of the Sponsor and Stage & Event teams. He swims for both the high school varsity team and a club team.'],
   ['Asahi Maehara', 'Vice President', 'Junior', 'Asahi was born on September 23, 2010 in Tokyo, Japan. At the age of 5 he moved to New York, where he has grown up since. He began playing soccer when he was 6 years old, and now he plays varsity soccer and runs varsity track. Last year he was part of the Public Relations team, and this year he is the vice president of the festival, in charge of the PR and Sponsor teams. He hopes to keep working on the festival’s Instagram, YouTube and website.'],
-  ['Iroha Kawata', 'Vice President', 'Senior', 'Iroha was born on May 27, 2008 in Niigata, Japan and grew up in Hyogo and Tokyo. She was the leader of the food team from 2025 to 2026, and this year she is the vice president of the festival, in charge of the Food and Culture teams. She began to learn violin when she was 4 years old, and is currently the concertmaster of the string orchestra.'],
   ['Kent Koyama', 'Vice President', 'Senior', 'Kent Koyama was born in 2008 in Nara, Japan, and moved to the United States at the age of six. Growing up between different cultures has encouraged a thoughtful and observant approach to new environments. This is his fourth year with the Harrison Japanese Festival: he made posters for the stage and booths at the first festival, then led the Sponsor team for the next two. This year, he is a vice president, in charge of the Game and Sponsor teams.'],
   ['Momo Iwaki', 'Sponsor Leader', 'Senior', 'Momo was born in Tokyo in 2008 and moved to New York in her junior year of high school; this is her second year here. This year she is the sponsor leader for the first time, supporting the festival by handling sponsor work. Last year she ran track for two seasons, winter and spring, and this year she is taking on many new things, including this festival and Tech.'],
   ['Shuzo Kojima', 'Stage & Event Leader', 'Senior', 'Shuzo was born in Tokyo, Japan, and moved to New York when he was 12 years old. After gaining experience as a volunteer, a YouTube reporter, and a co-leader for stage events, he will serve as the stage events leader at this year’s festival. He plays on both the varsity soccer team and a club team. He is eager to learn new skills and enjoys billiards, darts, and the piano, as well as trying new sports with his friends. He will graduate a year early and plans to attend college in the United States in fall 2027.'],
-  ['Kouta Takeda', 'Game Booth Leader', '', 'Kouta was born on March 30, 2010 in White Plains, NY, moved to Japan at 3 years old, and returned to the States at 12. Last year, he participated as a volunteer. This year, he is the Game Team leader. He is also dedicated to music composition and production, and tutors students in English and math. He is passionate about applying his creativity and multicultural background to the festival.'],
+  ['Kouta Takeda', 'Game Booth Leader', 'Junior', 'Kouta was born on March 30, 2010 in White Plains, NY, moved to Japan at 3 years old, and returned to the States at 12. Last year, he participated as a volunteer. This year, he is the Game Team leader. He is also dedicated to music composition and production, and tutors students in English and math. He is passionate about applying his creativity and multicultural background to the festival.'],
   ['Haruki Matsunaga', 'Public Relations Leader', 'Senior', 'Haruki was born on March 21, 2010, in Kanagawa, Japan. He moved to the Philippines at age 2 and has lived in countries including Sri Lanka and Germany. He returned to Japan in 2022, stayed for two years, and then moved to the United States. He volunteered at his first festival and led the PR team last year, and he continues as PR leader this year. He plays varsity soccer at school. While in Japan, he served as student council president and tutored others, including for the SAT.'],
   ['Yu Hiratsuka', 'Culture Booth Leader', 'Junior', 'Yu was born on January 12, 2010 in Tokyo, Japan, and moved to New York for her father’s work as she started high school. Last year, as vice leader of the Culture booth, she supported the leader and made the decorations. This year, she takes over as the Culture booth leader, planning the booth’s activities and events. She is skilled at piano and handicrafts, and because of her interest in design, she takes IB Art at Harrison High School.'],
-  ['Nene', 'Food Leader', '', 'Description to be added.'],
+  ['Nene Nakajo', 'Food Leader', 'Sophomore', 'Nene was born in Hokkaido, Japan, and later lived in Tokyo. At the age of 14, she moved to the United States due to her father’s job. Last year, she participated in the Japanese Festival, helping with preparations and contributing to the event. This year, she looks forward to taking on a new role as a member of the food team.'],
 ];
 const TEAM_2024 = [
   ['Kosuke Ejiri', 'President', 'Senior', 'Behind the success of the Harrison Japanese Festival 2024 is the establishment of an organization called “Ichishibu,” which serves as the foundation for the festival. This organization, which he founded as the representative, started as a new attempt to spread Japanese culture in the community. Although there have been many difficulties since its establishment, as the representative, I have taken responsibility and led the members toward our goal.'],
@@ -634,9 +633,11 @@ const GALLERY = [
   ['Visitors buying food tickets, with the menu board out front', 5], ['Demon beanbag toss game set up on a pink mat', 6],
   ['A child playing at the whack-a-mole booth', 7], ['Families at the azuki game booth', 8], ['Visitors walking the path between booths under the trees', 9],
 ];
-// [caption, isReel]. Replace the images in images/instagram/ with your latest posts.
-const INSTAGRAM = [['Festival recap reel', true], ['Booth preview', false], ['Stage lineup', false],
-  ['Behind the scenes reel', true], ['Sponsor thank-you', false], ['Volunteer team', false]];
+// [caption, isReel, post id]. Covers are images/instagram/post-1..6.jpg, newest first.
+const INSTAGRAM = [['Reel: our team, tired the night before the festival', true, 'reel/DZRLlrvsdpQ'],
+  ['Reel: festival preview', true, 'reel/DZRKvClM1w1'], ['Reel: festival preview', true, 'reel/DZOXWyEsR9Y'],
+  ['Reel: Japan comes to Harrison', true, 'reel/DZMJjdsMHDr'], ['Reel: festival preview', true, 'reel/DZJfUCVMBe7'],
+  ['Complete the mission raffle poster', false, 'p/DZJDjr7qXC2']];
 // ======================================
 
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -658,8 +659,8 @@ const cards = (list, dir) => list.map(([title, desc, sponsor, isNew]) => `
     ${sponsor ? `<span class="tag">${sponsor}</span>` : ''}</div></div>`).join('');
 document.getElementById('gallery').innerHTML = Array.from({ length: Math.ceil(GALLERY.length / 3) }, (_, r) =>
   `<div class="g-row">${GALLERY.slice(r * 3, r * 3 + 3).map(([alt, n]) => photo(`images/gallery/photo-${n}.jpg`, alt)).join('')}</div>`).join('');
-document.getElementById('ig').innerHTML = INSTAGRAM.map(([alt, reel], i) => `
-  <a href="https://www.instagram.com/harrison_japanese_festival/" target="_blank" rel="noopener" aria-label="${alt} on Instagram">
+document.getElementById('ig').innerHTML = INSTAGRAM.map(([alt, reel, post], i) => `
+  <a href="https://www.instagram.com/harrison_japanese_festival/${post}/" target="_blank" rel="noopener" aria-label="${alt} on Instagram">
     ${photo(`images/instagram/post-${i + 1}.jpg`, alt)}${reel ? '<span class="reel">Reel</span>' : ''}</a>`).join('');
 document.getElementById('games').innerHTML = cards(GAMES, 'game');
 document.getElementById('culture-list').innerHTML = cards(CULTURE, 'culture');
