@@ -200,6 +200,7 @@ main { min-height: 60vh }
 table { width: 100%; border-collapse: collapse; background: var(--surface); font-variant-numeric: tabular-nums }
 th, td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top }
 th { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+td ul { margin: 0; padding-left: 1.1rem }
 .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px }
 
 /* Report */
@@ -227,6 +228,11 @@ footer b { color: var(--ink); font-family: var(--display) }
   .hero, .split { grid-template-columns: 1fr }
   .stats { grid-template-columns: repeat(2, 1fr) }
   .tier { grid-template-columns: 1fr }
+  thead { display: none }
+  tr, td { display: block }
+  tr { padding: 1rem; border-bottom: 1px solid var(--line) }
+  tr:last-child { border-bottom: 0 }
+  td, tr:last-child td { padding: 0 0 .4rem; border: 0 }
   form { grid-template-columns: 1fr }
 }
 @media (prefers-reduced-motion: no-preference) { .page:not([hidden]) { animation: in .35s ease } @keyframes in { from { opacity: .4 } } }
@@ -452,27 +458,27 @@ footer b { color: var(--ink); font-family: var(--display) }
     <h2>2027 sponsors</h2>
     <div class="tiers">
       <!-- TODO: wrap each logo in <a href="sponsor site"> and swap the name for <img loading="lazy" src="images/sponsors/…" alt="…"> -->
-      <div class="tier"><h3>Diamond<small>$1,000+</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Diamond sponsor</a></div></div>
-      <div class="tier"><h3>Platinum<small>$600–$999</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Platinum sponsor</a></div></div>
+      <div class="tier"><h3>Diamond<small>Over $1,000</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Diamond sponsor</a></div></div>
+      <div class="tier"><h3>Platinum<small>$600–$1,000</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Platinum sponsor</a></div></div>
       <div class="tier"><h3>Gold<small>$300–$599</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Gold sponsor</a></div></div>
       <div class="tier"><h3>Silver<small>$150–$299</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Silver sponsor</a></div></div>
-      <div class="tier"><h3>Bronze<small>Under $150</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Bronze sponsor</a></div></div>
+      <div class="tier"><h3>Bronze<small>$50–$149</small></h3><div class="logos"><a class="logo open" href="#contact">Open · become a Bronze sponsor</a></div></div>
     </div>
     <div class="callout">
       <h2>We are looking for sponsors</h2>
       <p>The Harrison Japanese Festival is a non-profit event. Proceeds after operating costs are donated to the Town/Village of Harrison and to communities in Japan affected by earthquakes.</p>
-      <p>In 2026 the festival welcomed about 3,000 visitors. Sponsors are featured on this site, at the sponsor booth, and on the festival stage.</p>
-      <div class="row"><a class="btn" href="#contact">Start now</a><span class="note">Tiers from under $150 to $1,000+</span></div>
+      <p>In 2026 the festival welcomed about 3,000 visitors. Depending on the tier, sponsors are featured on this site, on our social media, in the event pamphlet and at the festival itself.</p>
+      <div class="row"><a class="btn" href="#contact">Start now</a><span class="note">Tiers from $50 to over $1,000</span></div>
     </div>
-    <h2>Sponsorship tiers</h2>
+    <h2>Sponsorship plan 2027</h2>
     <div class="scroll"><table>
       <thead><tr><th>Tier</th><th>Amount</th><th>Benefits</th></tr></thead>
       <tbody>
-        <tr><td><b>Diamond</b></td><td>$1,000+</td><td>Logo and link on this site · pamphlets and posters at the sponsor booth · promotion on stage · other requests considered</td></tr>
-        <tr><td><b>Platinum</b></td><td>$600–$999</td><td>Logo and link on this site · pamphlets and posters at the sponsor booth</td></tr>
-        <tr><td><b>Gold</b></td><td>$300–$599</td><td>Logo and link on this site</td></tr>
-        <tr><td><b>Silver</b></td><td>$150–$299</td><td>Company name on this site</td></tr>
-        <tr><td><b>Bronze</b></td><td>Under $150</td><td>Thank-you listing on the Sponsors page</td></tr>
+        <tr><td><b>Diamond</b></td><td>Over $1,000</td><td><ul><li>Logo on our website, linked to yours</li><li>Logo on our social media</li><li>Logo printed on the fans (uchiwa) we hand out at the festival</li><li>Full-page ad in the event pamphlet</li><li>Your pamphlets and posters at the sponsor booth, on request</li><li>Promotion of your products or services during the festival, including on stage, on request</li><li>Special requests welcome</li></ul></td></tr>
+        <tr><td><b>Platinum</b></td><td style="white-space:nowrap">$600–$1,000</td><td><ul><li>Logo on our website, linked to yours</li><li>Logo on our social media</li><li>Logo printed on the fans (uchiwa) we hand out at the festival</li><li>Half-page ad in the event pamphlet</li><li>Your pamphlets and posters at the sponsor booth, on request</li><li>Special requests welcome</li></ul></td></tr>
+        <tr><td><b>Gold</b></td><td>$300–$599</td><td><ul><li>Logo on our website, linked to yours</li><li>Logo in the event pamphlet</li><li>Your pamphlets and posters at the sponsor booth, on request</li></ul></td></tr>
+        <tr><td><b>Silver</b></td><td>$150–$299</td><td><ul><li>Logo on our website, linked to yours</li><li>Logo in the event pamphlet</li></ul></td></tr>
+        <tr><td><b>Bronze</b></td><td>$50–$149</td><td><ul><li>Logo on our website</li><li>Company name in the event pamphlet</li></ul></td></tr>
       </tbody>
     </table></div>
     <div class="callout">
@@ -534,8 +540,8 @@ footer b { color: var(--ink); font-family: var(--display) }
       <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
       <label for="f-address">Address<input id="f-address" name="address" type="text" autocomplete="street-address"></label>
       <label class="full" for="f-tier">Sponsorship tier (optional)<select id="f-tier" name="tier">
-        <option value="">Not sponsoring / not sure yet</option><option>Diamond ($1,000+)</option><option>Platinum ($600–$999)</option>
-        <option>Gold ($300–$599)</option><option>Silver ($150–$299)</option><option>Bronze (under $150)</option></select></label>
+        <option value="">Not sponsoring / not sure yet</option><option>Diamond (over $1,000)</option><option>Platinum ($600–$1,000)</option>
+        <option>Gold ($300–$599)</option><option>Silver ($150–$299)</option><option>Bronze ($50–$149)</option></select></label>
       <label class="full" for="f-subject">Subject<input id="f-subject" name="subject" required></label>
       <label class="full" for="f-message">Message<textarea id="f-message" name="message" required></textarea></label>
       <div class="full row"><button class="btn" type="submit">Submit</button><span class="note" id="form-status" role="status"></span></div>
